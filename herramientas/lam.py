@@ -80,27 +80,83 @@ for i,(t,n,cr,d) in enumerate(cells):
     text(x+8,y+13,f'2.{i+1}  {t}',9,'b'); text(x+8,y+110,d,7,'r',GR)
     img((x+8,y+18,x+290,y+101),n,cr,'fit')
 
-# planos al 100 % para conservar 1:50
-section(700,'03','documentación técnica · esc. 1:50')
-def plano(x,y,src):
-    r=pymupdf.Rect(*src); dst=(x,y,x+r.width,y+r.height)
-    box(dst,fill=WH); P.show_pdf_page(R(*dst),T,0,clip=R(*src))
-plano(14,724,(256,290,710,556))
-plano(480,724,(480,925,934,1191))
-plano(14,996,(22,600,477,860))
-plano(480,996,(480,600,934,860))
-plano(14,1262,(15,928,469,1194))
-box((480,1262,934,1528),fill=INK)
-text(494,1284,'materialidad',14,'b',WH)
+# planos de la propuesta, generados del modelo a escala 1:50
+import json, numpy as np
+M=json.load(open('esc/meta.json')); S=31.6667
+section(700,'03','documentación técnica · propuesta')
+def plano(name,x,y,titulo,flip=False):
+    im=Image.open(f'esc/{name}.png').convert('RGB')
+    if flip: im=im.transpose(Image.FLIP_LEFT_RIGHT)
+    w=im.width/236.22*S; h=im.height/236.22*S
+    b=io.BytesIO(); im.save(b,'PNG'); P.insert_image(R(x,y,x+w,y+h),stream=b.getvalue())
+    m=M[name]
+    def at(p):
+        p=np.array(p,float)
+        return (x+(p@np.array(m['r'])-m['lo'][0])*S, y+(-(p@np.array(m['u']))-m['lo'][1])*S)
+    return at,w,h
+def rotulo(x,y,t):
+    text(x,y,t,9.5,'b'); text(x,y+11,'Esc. 1:50',7.5,'m',GR)
+    bx=x+120
+    for a,b2,f in ((0,1,INK),(1,2,WH),(2,4,INK)): box((bx+a*S,y+2,bx+b2*S,y+6),fill=f,color=INK,w=.5)
+    for v in (0,1,2,4): text(bx+v*S-2,y-1,str(v),6.5,'m')
+def cota(a,b,t,vert=False):
+    line(a,b,OR,.7)
+    for p in (a,b): line((p[0]-2.5,p[1]+2.5),(p[0]+2.5,p[1]-2.5),OR,1.2)
+    mx,my=(a[0]+b[0])/2,(a[1]+b[1])/2
+    if vert:
+        pt=pymupdf.Point((mx-3)*K,(my+9)*K); P.insert_text(pt,t,fontname='Fm',fontsize=7*K,color=INK,rotate=90)
+    else: text(mx-len(t)*1.9,my-2.5,t,7,'m')
+def marca(x,y,t):
+    dot(x,y,6.5,WH,INK); text(x-2.6,y+2.8,t,8,'b')
+for (x,y) in ((14,722),(480,722),(14,926),(480,926),(14,1130),(480,1130)): box((x,y,x+458,y+200),fill=WH)
+
+at,w,h=plano('planta',16,740,'PLANTA')
+cota((at((.73,0,0))[0],734),(at((4.33,0,0))[0],734),'3,60'); cota((at((4.48,0,0))[0],734),(at((14.12,0,0))[0],734),'9,64')
+for p,t in (((13.3,3.6,0),'±0,00'),((11.8,3.6,0),'+0,19'),((10.0,5.0,0),'+0,34'),((6.9,4.8,0),'+0,49'),((2.6,4.6,0),'testeo')):
+    q=at(p); text(q[0]-10,q[1],t,6.5,'m')
+ya=at((0,3.6,0))[1]
+for xx in (22,466):
+    line((xx-6,ya),(xx+6,ya),INK,1); marca(xx,ya-9,'B'); marca(xx,ya+9,'A')
+qx=at((10.0,0,0))[0]
+marca(qx,735,'C'); marca(qx,882,'C')
+rotulo(26,904,'PLANTA')
+
+at,w,h=plano('techos',482+(458-3336/236.22*S)/2,740,'TECHOS',flip=True)
+for yy,t in ((896,'Conductos de aire, vigas y cañería de incendio a la vista.'),):
+    pass
+rotulo(492,904,'PLANTA DE TECHOS')
+
+for name,x,t,sg in (('corteBB',16,'CORTE B-B',1),('corteAA',482,'CORTE A-A',-1)):
+    at,w,h=plano(name,x,944,t)
+    a=at((4.48,3.6,0)); b2=at((14.12,3.6,0)); x0,x1=sorted((a[0],b2[0]))
+    cota((x0,1092),(x1,1092),'9,64')
+    xc=at((6.9,3.6,0))[0]
+    cota((xc,at((6.9,3.6,3.8))[1]),(xc,at((6.9,3.6,.49))[1]),'3,31',True)
+    for p,tt in (((13.3,3.6,.12),'±0,00'),((11.8,3.6,.24),'+0,19'),((10.0,3.6,.06),'+0,34'),((6.2,3.6,.12),'+0,49')):
+        q=at(p); text(q[0]-10,q[1],tt,6,'m')
+    rotulo(x+10,1108,t)
+
+at,w,h=plano('corteCC',40,1146,'C-C'); at2,w2,h2=plano('fachada',268,1146,'FACHADA')
+rotulo(40,1308,'CORTE C-C')
+text(338,1308,'FACHADA',9.5,'b'); text(338,1319,'Esc. 1:50',7.5,'m',GR)
+
+im=Image.open('esc/axo.png').convert('RGB'); b=io.BytesIO(); im.save(b,'JPEG',quality=93)
+box((480,1130,938,1330),fill=PAPER)
+P.insert_image(R(482,1132,936,1318),stream=b.getvalue(),keep_proportion=True)
+text(492,1319,'AXONOMÉTRICA DE LA PROPUESTA',9.5,'b')
+
+box((14,1340,938,1528),fill=INK)
+text(28,1364,'materialidad',14,'b',WH)
 for i,(c,t) in enumerate(((col('a9a8a3'),'cemento alisado\npisos y niveles'),(col('77766f'),'microcemento\nmuros'),(col('ecebe6'),'módulos blancos\nexhibición'),(OR,'policarbonato\nisla con luz'))):
-    x=494+i*108; box((x,1293,x+98,1348),fill=c,rad=.12)
-    for a,b in ((x+7,1300),(x+91,1300),(x+7,1341),(x+91,1341)): dot(a,b,2,INK)
-    para((x,1353,x+106,1382),t,7.4,'m',LG)
-line((494,1388),(920,1388),col('464646'))
-text(494,1407,'iluminación',14,'b',WH)
-for i,(k,t) in enumerate((('L1','Proyectores sobre riel negro: luz general y focal bajo el techo a la vista.'),('L2','LED cálido en repisas y rehundidos que destaca cada dispositivo.'),('L3','LED bajo los escalones: marca niveles y guía el recorrido.'),('L4','Isla naranja retroiluminada: foco visual desde el ingreso.'))):
-    y=1418+i*26; box((494,y,516,y+16),fill=OR,rad=.3); text(499,y+11.5,k,8.5,'m',INK); para((524,y+1,800,y+27),t,7.6,'r',WH,1.15)
-img((810,1396,920,1520),'p3_112.png',None,'fit')
+    x=28+i*108; box((x,1376,x+98,1460),fill=c,rad=.12)
+    for a_,b_ in ((x+7,1383),(x+91,1383),(x+7,1453),(x+91,1453)): dot(a_,b_,2,INK)
+    para((x,1470,x+106,1502),t,7.4,'m',LG)
+line((470,1356),(470,1512),col('464646'))
+text(486,1364,'iluminación',14,'b',WH)
+for i,(k,t) in enumerate((('L1','Proyectores sobre riel negro: luz general y focal.'),('L2','LED cálido en repisas que destaca cada dispositivo.'),('L3','LED bajo los escalones: marca niveles y recorrido.'),('L4','Isla naranja retroiluminada: foco desde el ingreso.'))):
+    y=1380+i*32; box((486,y,508,y+16),fill=OR,rad=.3); text(491,y+11.5,k,8.5,'m',INK); para((516,y+1,790,y+30),t,7.6,'r',WH,1.15)
+box((800,1356,924,1512),fill=WH)
+img((806,1362,918,1506),'p3_112.png',None,'fit')
 
 section(1536,'04','imaginarios espaciales')
 img((18,1561,320,1771),'p3_105.png'); img((324,1561,626,1771),'p3_106.png'); img((630,1561,932,1771),'p3_104.png',(0,0,.74,1))
