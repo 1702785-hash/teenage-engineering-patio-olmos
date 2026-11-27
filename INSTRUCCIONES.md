@@ -1,4 +1,4 @@
-# Teenage Engineering · Edición y publicación
+﻿# Teenage Engineering · Edición y publicación
 
 Web del proyecto en [Cloudflare Pages](https://teenageengineering.pages.dev/).
 
@@ -20,11 +20,14 @@ Abrí la [landing local](http://127.0.0.1:8791/). El índice enlaza a las seccio
 - Usá renders o videos del diseño vigente para mostrar el espacio. Para planos, cortes y axonométricas, conservá la documentación técnica completa.
 - Si actualizás los planos o la lámina, actualizá también las copias publicables de `site/assets/`.
 
-## Publicar desde main
+## Publicar en Cloudflare
 
-Revisá ambas vistas por HTTP. Con `main` actualizado y los cambios aprobados, ejecutá:
+Revisá la landing por HTTP. Para publicar el contenido aprobado de `web-presentacion` desde otra PC, actualizá esa rama y ejecutá:
 
 ```powershell
+git fetch origin
+git switch web-presentacion
+git pull --ff-only
 powershell -ExecutionPolicy Bypass -File .\publicar.ps1
 ```
 

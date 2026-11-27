@@ -29,7 +29,7 @@
   },
   {
     id: 'interaccion', label: 'Interacción e identidad', title: 'El usuario\ntoma el control', layout: 'interaction',
-    media: [['v3/cabinas-render-v2.jpg', 'Deep Testing · Cabinas en fila'], ['v3/panel-ondas-render-v2.jpg', 'Panel de franjas naranjas']],
+    media: [['v3/deep-testing-rendair.mp4', 'Prueba de un instrumento dentro de una cabina', 'v3/cabinas-render-v2.jpg'], ['v3/panel-ondas-render-v2.jpg', 'Panel de franjas naranjas']],
     copy: 'Las dos cabinas en fila proponen una escucha concentrada con tratamiento de aislamiento acústico. La pared de identidad ofrece un punto de interacción y registro fotográfico que prolonga la experiencia después de la visita.',
   },
   {
@@ -48,7 +48,7 @@
   },
   {
     id: 'galeria', label: 'Cierre', title: 'No diseñamos una tienda para exhibir instrumentos. Diseñamos un espacio que funciona como uno.', layout: 'closing',
-    media: [['v3/panel-ondas-render-v2.jpg', 'Vista general renderizada · Versión 3']],
+    media: [['v3/evento-dj-rendair.mp4', 'Ambientación de evento con DJ y público tocando', 'v3/evento-dj-rendair.jpg']],
     copy: 'Proyecto académico de interiorismo comercial en Patio Olmos Shopping, Córdoba, Argentina. Proyecto conceptual sin afiliación con Teenage Engineering.',
     links: [['lamina_teenage_60x120.pdf', 'Lámina 60 × 120 cm · PDF']],
   },
