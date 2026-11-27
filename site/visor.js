@@ -3,6 +3,7 @@
   const canvas = document.querySelector('canvas');
   const estado = document.querySelector('#estado');
   const auto = document.querySelector('#auto');
+  const dentroDeLanding = window.self !== window.top && new URLSearchParams(location.search).get('integrado') === '1';
   const gl = canvas.getContext('webgl', { antialias: true });
   if (!gl) { estado.textContent = 'Este navegador no puede mostrar el modelo 3D.'; return; }
 
@@ -69,7 +70,7 @@
   const cam = { ...VISTAS.axo };
   let destino = null, reloj = 0, antes = performance.now();
   const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let animando = !reducido;
+  let animando = !reducido && !dentroDeLanding;
   auto.setAttribute('aria-pressed', animando);
 
   // recorrido: [segundos, vista, capas ocultas]
@@ -119,10 +120,28 @@
   canvas.addEventListener('wheel', e => { e.preventDefault(); parar(); acercar(Math.exp(-e.deltaY * .0012)); }, { passive: false });
 
   // dentro de la web: no capturar el desplazamiento de la pagina hasta que lo pidan
-  if (window.self !== window.top) {
+  if (window.self !== window.top && !dentroDeLanding) {
     document.body.classList.add('incrustado');
     document.querySelector('#activar').onclick = () => document.body.classList.add('activo');
     document.documentElement.addEventListener('mouseleave', () => document.body.classList.remove('activo'));
+  }
+
+  canvas.addEventListener('keydown', event => {
+    const { key } = event;
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '=', '-'].includes(key)) return;
+    event.preventDefault();
+    parar();
+    if (key === 'ArrowLeft') cam.giro += .12;
+    if (key === 'ArrowRight') cam.giro -= .12;
+    if (key === 'ArrowUp') cam.alto = Math.min(1.569, cam.alto + .10);
+    if (key === 'ArrowDown') cam.alto = Math.max(.08, cam.alto - .10);
+    if (key === '+' || key === '=') acercar(1.1);
+    if (key === '-') acercar(1 / 1.1);
+  });
+  if (dentroDeLanding) {
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') window.parent.postMessage('salir-visor-3d', location.origin);
+    });
   }
 
   function matriz() {

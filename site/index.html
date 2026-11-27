@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -7,22 +7,20 @@
   <meta name="description" content="Arquitectura que suena. Proyecto académico de interiorismo comercial para Teenage Engineering en Patio Olmos, Córdoba.">
   <title>Arquitectura que suena · Teenage Engineering</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="presentation.css">
-  <script type="module" src="presentation.js"></script>
+  <link rel="stylesheet" href="presentation.css?v=auditoria-final">
+  <script type="module" src="presentation.js?v=auditoria"></script>
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="#inicio" aria-label="Teenage Engineering, inicio"><i></i>teenage<br>engineering.</a>
-    <span class="location">RETAIL EXPERIENCE <b>/</b> PATIO OLMOS, CÓRDOBA</span>
-    <a class="mode" href="#espacio">Planos ↘</a>
-  </header>
+  <svg class="filter-definitions" aria-hidden="true" width="0" height="0">
+    <filter id="plan-linework" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        0 0 -1.2 0 1.11
+        0 -1.2 0 0 1.11
+        -1.2 0 0 0 1.11
+        0 0 0 1 0"/>
+    </filter>
+  </svg>
   <main id="project"></main>
-  <dialog id="viewer" aria-labelledby="viewer-title">
-    <form method="dialog"><button type="submit" aria-label="Cerrar">×</button></form>
-    <img id="viewer-image" alt="">
-    <p id="viewer-title"></p>
-    <a id="qr-link" href="?modo=exploracion" hidden>Abrir el proyecto ↗</a>
-  </dialog>
   <noscript><p>Activá JavaScript para recorrer el proyecto. <a href="assets/lamina_teenage_60x120.pdf">Ver lámina del proyecto</a>.</p></noscript>
 </body>
 </html>
