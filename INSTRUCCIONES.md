@@ -1,31 +1,34 @@
-# Teenage Engineering: cómo editar y volver a publicar
+﻿# Teenage Engineering · Edición y publicación
 
-Web: https://teenageengineering.pages.dev/ (Cloudflare Pages, proyecto `teenageengineering`)
+Web del proyecto en [Cloudflare Pages](https://teenageengineering.pages.dev/).
 
-## Archivos
-- `site/`: lo único que se publica.
-  - `site/index.html`: textos, estilos y estructura.
-  - `site/assets/`: imágenes.
-- `qr-teenageengineering.png`: QR para imprimir.
-- `publicar.ps1`: publica una nueva versión.
+## Vista previa
 
-## Cambiar contenido
-- **Texto:** abrir `index.html` con un editor (VS Code, Bloc de notas), cambiarlo y guardar en UTF-8.
-- **Reemplazar una imagen:** copiar la nueva en `assets/` con el mismo nombre. Recomendado: WebP o JPG, hasta 2000 px de ancho.
-- **Agregar una imagen** (planta, corte, detalle): dentro de `<div class="gallery">`, copiar un bloque `<figure>...</figure>` y cambiar la ruta (en `data-full` y en `src`), el `alt` y el epígrafe.
-- **Agregar un video:** subirlo a YouTube o Vimeo e insertar su código `<iframe>`. Cloudflare Pages no admite archivos de más de 25 MB.
-- Los nombres de archivo distinguen mayúsculas; evitar espacios y acentos.
+Desde la raíz del repositorio, ejecutá:
 
-`assets/layout.webp` (planta) está publicado, pero la página todavía no lo muestra.
+```powershell
+python -m http.server 8791 --bind 127.0.0.1 --directory site
+```
 
-## Publicar
-1. Abrir `site/index.html` en el navegador y revisar.
-2. En PowerShell, dentro de esta carpeta:
+Abrí la [landing local](http://127.0.0.1:8791/). El índice enlaza a las secciones y las imágenes se pueden ampliar. Los clips integrados tienen controles y se reproducen sin audio al entrar en pantalla, según la preferencia de movimiento del navegador.
 
-       powershell -ExecutionPolicy Bypass -File .\publicar.ps1
+## Editar el contenido
 
-3. Si pide iniciar sesión: `npx wrangler@4 login`.
+- `site/scenes.js` reúne las secciones, los medios y los enlaces a la documentación.
+- Cada medio usa `[archivo, epígrafe]`. Agregá un tercer valor para el póster de un video o el GIF alternativo de una imagen fija.
+- Guardá los recursos en `site/assets/` y mantené cada archivo por debajo de 25 MB. Usá MP4 H.264 a 1080p y sin audio para los clips.
+- Usá renders o videos del diseño vigente para mostrar el espacio. Para planos, cortes y axonométricas, conservá la documentación técnica completa.
+- Si actualizás los planos o la lámina, actualizá también las copias publicables de `site/assets/`.
 
-Alternativa sin comandos: panel de Cloudflare > Workers & Pages > `teenageengineering` > Create deployment > subir la carpeta `site`.
+## Publicar en Cloudflare
 
-La dirección y el QR no cambian al publicar nuevas versiones.
+Revisá la landing por HTTP. Para publicar el contenido aprobado de `web-presentacion` desde otra PC, actualizá esa rama y ejecutá:
+
+```powershell
+git fetch origin
+git switch web-presentacion
+git pull --ff-only
+powershell -ExecutionPolicy Bypass -File .\publicar.ps1
+```
+
+El script sube `site/` al proyecto Cloudflare Pages `teenageengineering`. Si Cloudflare pide iniciar sesión, usá `npx.cmd wrangler@4 login`.
