@@ -1,31 +1,34 @@
-# Teenage Engineering: cómo editar y volver a publicar
+﻿# Teenage Engineering · Edición y publicación
 
-Web: https://teenageengineering.pages.dev/ (Cloudflare Pages, proyecto `teenageengineering`)
+Web del proyecto en [Cloudflare Pages](https://teenageengineering.pages.dev/).
 
-## Archivos
-- `site/`: lo único que se publica.
-  - `site/index.html`: textos, estilos y estructura.
-  - `site/assets/`: imágenes.
-- `qr-teenageengineering.png`: QR para imprimir.
-- `publicar.ps1`: publica una nueva versión.
+## Vista previa
 
-## Cambiar contenido
-- **Texto:** abrir `index.html` con un editor (VS Code, Bloc de notas), cambiarlo y guardar en UTF-8.
-- **Reemplazar una imagen:** copiar la nueva en `assets/` con el mismo nombre. Recomendado: WebP o JPG, hasta 2000 px de ancho.
-- **Agregar una imagen** (planta, corte, detalle): dentro de `<div class="gallery">`, copiar un bloque `<figure>...</figure>` y cambiar la ruta (en `data-full` y en `src`), el `alt` y el epígrafe.
-- **Agregar un video:** subirlo a YouTube o Vimeo e insertar su código `<iframe>`. Cloudflare Pages no admite archivos de más de 25 MB.
-- Los nombres de archivo distinguen mayúsculas; evitar espacios y acentos.
+Desde la raíz del repositorio, ejecutá:
 
-`assets/layout.webp` (planta) está publicado, pero la página todavía no lo muestra.
+```powershell
+python -m http.server 8791 --bind 127.0.0.1 --directory site
+```
 
-## Publicar
-1. Abrir `site/index.html` en el navegador y revisar.
-2. En PowerShell, dentro de esta carpeta:
+- [Presentación](http://127.0.0.1:8791/?modo=presentacion). Usá scroll, flechas, Page Up y Page Down. Inicio y Fin saltan a los extremos. El botón ⛶ activa la pantalla completa si el navegador la admite. El avance es manual.
+- [Exploración](http://127.0.0.1:8791/?modo=exploracion). El índice lleva a cada sección. Tocá o hacé clic en una imagen para ampliarla.
+- El QR del cierre lleva a la URL pública de exploración. El QR impreso anterior lleva a la raíz, que también abre ese modo.
 
-       powershell -ExecutionPolicy Bypass -File .\publicar.ps1
+## Editar escenas
 
-3. Si pide iniciar sesión: `npx wrangler@4 login`.
+El contenido de las siete escenas está en `site/scenes.js`. Los recursos se guardan en `site/assets/`. El resto de la web se construye a partir de ese archivo.
 
-Alternativa sin comandos: panel de Cloudflare > Workers & Pages > `teenageengineering` > Create deployment > subir la carpeta `site`.
+- `media` contiene los visuales principales compartidos por ambos modos. `extra` contiene la galería complementaria de exploración.
+- Cada visual se escribe como `['archivo.webp', 'Epígrafe descriptivo']`. Para completar un recurso pendiente, reemplazá el `null` por el nombre del archivo.
+- WebP y JPG funcionan para imágenes. MP4 y WebM aparecen con controles de reproducción, en silencio y en bucle. Mantené cada archivo por debajo de 25 MB y evitá espacios en los nombres nuevos.
+- `copy` contiene la memoria de exploración. `links` permite enlazar documentación PDF. Si actualizás los planos o la lámina en el repositorio, actualizá también las copias publicables de `site/assets/`.
 
-La dirección y el QR no cambian al publicar nuevas versiones.
+## Publicar desde main
+
+Revisá ambas vistas por HTTP. Con `main` actualizado y los cambios aprobados, ejecutá:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\publicar.ps1
+```
+
+El script sube `site/` al proyecto Cloudflare Pages `teenageengineering`. Si Cloudflare pide iniciar sesión, usá `npx.cmd wrangler@4 login`.
