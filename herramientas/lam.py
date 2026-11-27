@@ -53,7 +53,7 @@ for i,c in enumerate((WH,WH,WH,OR)):
 
 section(222,'01','concepto')
 head(18,257,'memoria descriptiva')
-para((18,267,262,420),'El proyecto propone un espacio comercial para Teenage Engineering en Patio Olmos, Córdoba. Busca trasladar la identidad tecnológica y experimental de la marca a una experiencia espacial que invite a descubrir, interactuar y crear.\nEl local se organiza en una secuencia progresiva: ingreso, descubrimiento, exploración y compra. Combina exhibición abierta con sectores de interacción profunda, diferenciados por grados de acceso y permanencia. La tecnología deja de ser un objeto de observación para convertirse en herramienta de creación.',8)
+para((18,267,262,420),'Un local para Teenage Engineering en Patio Olmos, Córdoba, pensado como un instrumento habitable. Nichos iluminados modulan los muros como una onda de sonido y los escalones marcan el avance desde el shopping.\nAl centro, una consola de DJ naranja retroiluminada anima los eventos y funciona como caja el resto del tiempo. Al fondo, dos cabinas vidriadas de deep testing permiten probar los equipos sin molestar a nadie.\nLa marca acompaña el recorrido en fachada, muros, piso y cabinas.',8)
 head(278,257,'concepto de marca')
 para((278,267,500,400),'Marca sueca que combina tecnología, ingeniería y diseño para desarrollar instrumentos electrónicos vinculados al sonido y la música. Su identidad se construye desde la simplicidad, la innovación y la experimentación: diseño preciso, interfaces intuitivas y estética minimalista. Un encuentro entre lo técnico y lo lúdico, donde cada dispositivo es una herramienta y también una invitación a explorar.',8)
 head(516,257,'usuario objetivo')
@@ -68,17 +68,71 @@ for i,(c,t) in enumerate(((col('8a8a86'),'base industrial'),(WH,'neutros'),(INK,
     x=280+i*132; box((x,408,x+18,420),fill=c,color=INK,w=.5,rad=.25); text(x+24,417,t,8,'m')
 
 section(428,'02','estrategia espacial')
-cells=[('zonificación general','p3_96.png',None,'Contacto, primer vistazo, deep testing y cajas.'),
- ('recorrido y circulaciones','p3_641.png',(0,.5,1,1),'Articula primer vistazo, contacto, testeo y compra.'),
- ('grados de acceso','p3_641.png',(0,0,1,.5),'Tres niveles: de lo público a lo privado.'),
- ('interacción y atracción','p3_98.png',(0,0,1,.5),'Las islas atraen; el deep testing sostiene la prueba.'),
- ('distribución funcional','p3_98.png',(0,.5,1,1),'Funciones según acceso, interacción y recorrido.'),
- ('frente comercial','p3_648.png',None,'Frente abierto: conexión visual con el shopping.')]
-for i,(t,n,cr,d) in enumerate(cells):
+# diagramas redibujados sobre la geometria del diseno vigente
+SD=19.4
+def diagrama(cx,cy,kind):
+    def pt(x,y): return (cx+8+(x-.5)*SD, cy+99-(y-1.45)*SD)
+    def zona(x0,x1,y0,y1,fill=None,color=None,w=.6):
+        a=pt(x0,y1); b=pt(x1,y0); box((a[0],a[1],b[0],b[1]),fill=fill,color=color,w=w)
+    def rot(x,y,t,c=INK,size=6.2,f='b'):
+        p=pt(x,y); text(p[0]-FO[f].text_length(t,size)/2,p[1]+size*.35,t,size,f,c)
+    def flecha(pts,c=OR):
+        q=[pt(*p) for p in pts]
+        for u,v in zip(q,q[1:]): line(u,v,c,1.3)
+        (x0,y0),(x1,y1)=q[-2],q[-1]
+        d=((x1-x0)**2+(y1-y0)**2)**.5 or 1; ux,uy=(x1-x0)/d,(y1-y0)/d
+        for s_ in (1,-1): line((x1,y1),(x1-5*ux+s_*2.8*uy,y1-5*uy-s_*2.8*ux),c,1.3)
+    TENUE=col('e4e3de'); MEDIO=col('b9b8b2'); SUAVE_OR=col('ffd2bd'); SUAVE_OL=col('d5ddb8')
+    # fondos segun el diagrama
+    if kind=='zonas':
+        zona(.73,4.33,3.22,5.56,MEDIO)
+        zona(4.48,5.9,1.61,5.56,SUAVE_OL); zona(5.9,8.9,1.61,2.6,SUAVE_OL)
+        zona(5.3,14.0,4.95,5.56,TENUE); zona(10.2,14.0,1.61,2.2,TENUE)
+    elif kind=='acceso':
+        zona(11.07,14.12,1.61,5.56,TENUE); zona(4.48,11.07,1.61,5.56,MEDIO); zona(.73,4.33,3.22,5.56,col('6f6e69'))
+    elif kind=='funcion':
+        zona(.73,4.33,3.22,5.56,MEDIO); zona(4.48,9.01,1.61,5.56,SUAVE_OL); zona(9.01,14.12,1.61,5.56,SUAVE_OR)
+    elif kind=='foco':
+        for x,y,r_ in ((10.04,3.59,(30,22)),(5.0,3.59,(26,18)),(9.5,1.9,(15,10))):
+            p=pt(x,y)
+            for rr,c in zip(r_,(col('ffe3d6'),col('ffc3a5'))): dot(p[0],p[1],rr,c)
+    # envolvente
+    contorno=[(14.12,5.56),(.73,5.56),(.73,3.22),(4.48,3.22),(4.48,1.61),(14.12,1.61)]
+    for u,v in zip(contorno,contorno[1:]): line(pt(*u),pt(*v),INK,2.2)
+    line(pt(4.4,3.22),pt(4.4,5.56),INK,1.4)
+    # piezas
+    for y0,y1 in ((2.45,3.52),(3.67,4.74)): zona(4.48,5.53,y0,y1,OL if kind in('zonas','foco','funcion') else WH,INK)
+    zona(9.01,11.07,2.99,4.19,OR,INK)
+    zona(9.0,10.0,1.61,1.95,OR)
+    zona(6.2,8.6,1.61,2.05,WH,INK)
+    for i in range(11): zona(5.32+i*.8,5.68+i*.8,5.3,5.56,WH,INK,.4)
+    for i in range(5): zona(10.22+i*.8,10.58+i*.8,1.61,1.87,WH,INK,.4)
+    for x in (9.01,11.07,12.53): line(pt(x,1.61),pt(x,5.56),col('8a8a86'),.4)
+    line(pt(14.7,1.8),pt(14.7,5.4),OR,1)
+    if kind=='zonas':
+        rot(2.5,4.4,'apoyo'); rot(6.7,3.6,'deep testing'); rot(7.4,2.35,'prueba',size=5.6)
+        rot(10.04,4.55,'consola DJ / caja'); rot(12.6,4.7,'exhibición',size=5.8); rot(12.6,3.6,'ingreso',GR)
+    elif kind=='recorrido':
+        flecha([(14.5,4.7),(5.9,4.7),(5.75,4.2)]); flecha([(5.75,3.0),(6.9,2.4)]); flecha([(7.6,2.4),(8.85,3.3)]); flecha([(9.3,2.55),(14.5,2.55)],INK)
+        rot(12.6,4.25,'1 vistazo'); rot(6.45,3.7,'2 escucha',size=5.8); rot(7.4,2.95,'3 prueba',size=5.8); rot(12.4,3.0,'4 caja y salida',size=5.8)
+    elif kind=='acceso':
+        rot(12.6,3.6,'público'); rot(7.4,3.6,'semipúblico'); rot(2.5,4.4,'privado',WH)
+    elif kind=='foco':
+        rot(10.04,4.65,'consola'); rot(6.5,3.6,'cabinas'); rot(9.5,2.35,'panel de ondas',size=5.8)
+    elif kind=='funcion':
+        rot(2.5,4.4,'apoyo'); rot(7.2,3.6,'prueba y escucha'); rot(12.6,3.6,'exhibición'); rot(10.04,4.6,'cobro')
+cells=[('zonificación general','zonas','Cabinas al fondo, consola al centro y nichos en ambos muros.'),
+ ('recorrido y circulaciones','recorrido','Del primer vistazo a la escucha, la prueba y la caja.'),
+ ('grados de acceso','acceso','Público al ingreso, semipúblico al centro, apoyo privado.'),
+ ('interacción y atracción','foco','Consola, cabinas y panel de ondas guían la mirada.'),
+ ('distribución funcional','funcion','La consola de DJ funciona como caja cuando no hay eventos.'),
+ ('frente comercial','frente','Frente abierto: conexión visual con el shopping.')]
+for i,(t,k,d) in enumerate(cells):
     x=18+(i%3)*308; y=453+(i//3)*122
     box((x,y,x+298,y+116),fill=WH,rad=.04)
     text(x+8,y+13,f'2.{i+1}  {t}',9,'b'); text(x+8,y+110,d,7,'r',GR)
-    img((x+8,y+18,x+290,y+101),n,cr,'fit')
+    if k=='frente': img((x+8,y+18,x+290,y+101),'su_fachada.png',(.18,0,.82,.82),'fit')
+    else: diagrama(x,y,k)
 
 # planos de la propuesta, generados del modelo a escala 1:50
 import json, numpy as np
@@ -112,7 +166,7 @@ for (x,y) in ((14,722),(480,722),(14,926),(480,926),(14,1130),(480,1130)): box((
 
 at,w,h=plano('planta',16,740,'PLANTA')
 cota((at((.73,0,0))[0],734),(at((4.33,0,0))[0],734),'3,60'); cota((at((4.48,0,0))[0],734),(at((14.12,0,0))[0],734),'9,64')
-for p,t in (((13.3,3.6,0),'±0,00'),((11.8,3.6,0),'+0,19'),((10.0,5.0,0),'+0,34'),((6.9,4.8,0),'+0,49'),((5.75,4.75,0),'testing')):
+for p,t in (((13.3,3.6,0),'±0,00'),((11.8,3.6,0),'+0,19'),((10.0,5.0,0),'+0,34'),((6.9,4.8,0),'+0,49'),((6.6,3.6,0),'cabinas')):
     q=at(p); text(q[0]-10,q[1],t,6.5,'m')
 ya=at((0,3.2,0))[1]
 for xx in (22,466):
