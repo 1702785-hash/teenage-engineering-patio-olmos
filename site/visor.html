@@ -10,7 +10,10 @@
     html, body { margin: 0; height: 100%; overflow: hidden; background: #e9e8e3; color: #17191c; font: 500 12px/1.3 Consolas, "Liberation Mono", monospace; }
     canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
     canvas:focus-visible { outline: 3px solid #ff7027; outline-offset: -3px; }
-    nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 10px; }
+    nav { position: fixed; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; gap: 2px; width: max-content; max-width: calc(100% - 8px); padding: 3px; background: #f5f5f2e6; border: 1px solid #17191c33; border-radius: 999px; }
+    nav button { border: 0; border-radius: 999px; background: transparent; padding: 6px 9px; font-size: 11px; white-space: nowrap; }
+    nav i { width: 1px; margin: 5px 2px; background: #17191c40; }
+    @media (max-width: 420px) { nav button { padding: 6px 5px; font-size: 10px; letter-spacing: -.02em; } nav i { margin-inline: 1px; } }
     button, a.boton { font: inherit; color: inherit; text-decoration: none; border: 1px solid #17191c; background: #f5f5f2; padding: 8px 11px; cursor: pointer; }
     button[aria-pressed="true"] { background: #17191c; color: #f5f5f2; }
     #auto[aria-pressed="true"] { background: #ff7027; color: #17191c; }
@@ -25,14 +28,15 @@
   <canvas tabindex="0" aria-label="Modelo tridimensional del local. Arrastrá para girar; usá la rueda o dos dedos para acercar. Con teclado, usá las flechas y las teclas más y menos."></canvas>
   <p id="estado" role="status">Cargando modelo…</p>
   <button id="activar" type="button"><span>Explorar el modelo 3D</span></button>
-  <nav>
-    <button id="auto" type="button" aria-pressed="true">Recorrido automático</button>
-    <button type="button" data-vista="axo">Axonométrica</button>
-    <button type="button" data-vista="planta">Desde arriba</button>
-    <button type="button" data-capa="techo" aria-pressed="false">Techo</button>
-    <button type="button" data-capa="izquierdo" aria-pressed="true">Muro izq.</button>
-    <button type="button" data-capa="derecho" aria-pressed="true">Muro der.</button>
-    <button type="button" data-capa="frente" aria-pressed="true">Frente</button>
+  <nav aria-label="Vistas y capas del modelo">
+    <button id="auto" type="button" aria-pressed="true" aria-label="Recorrido automático" title="Recorrido automático">Auto</button>
+    <button type="button" data-vista="axo" title="Vista axonométrica">Axo</button>
+    <button type="button" data-vista="planta" title="Vista desde arriba">Planta</button>
+    <i aria-hidden="true"></i>
+    <button type="button" data-capa="techo" aria-pressed="false" title="Mostrar u ocultar el techo">Techo</button>
+    <button type="button" data-capa="izquierdo" aria-pressed="true" aria-label="Muro izquierdo" title="Mostrar u ocultar el muro izquierdo">Izq.</button>
+    <button type="button" data-capa="derecho" aria-pressed="true" aria-label="Muro derecho" title="Mostrar u ocultar el muro derecho">Der.</button>
+    <button type="button" data-capa="frente" aria-pressed="true" title="Mostrar u ocultar el frente">Frente</button>
   </nav>
   <script src="visor.js?v=recorrido"></script>
 </body>
