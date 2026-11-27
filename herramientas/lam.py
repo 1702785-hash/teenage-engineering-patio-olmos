@@ -41,7 +41,7 @@ P.show_pdf_page(R(0,0,950,57),G,2,clip=R(0,0,950,57))
 
 # portada
 box((0,57,950,214),fill=INK)
-img((520,57,950,214),'render.png',(.2,.2,.8,.72))
+img((520,57,950,214),'rn_panel.png',(0,.14,1,.84))
 text(18,104,'teenage',50,'b',WH); text(18,147,'engineering.',50,'b',WH)
 text(20,176,'arquitectura que ',19,'b',WH); text(20+FO['b'].text_length('arquitectura que ',19),176,'suena.',19,'b',OR)
 text(20,198,'UN INSTRUMENTO MUSICAL HABITABLE / PATIO OLMOS · CÓRDOBA',8.5,'m',LG)
@@ -131,7 +131,7 @@ for i,(t,k,d) in enumerate(cells):
     x=18+(i%3)*308; y=453+(i//3)*122
     box((x,y,x+298,y+116),fill=WH,rad=.04)
     text(x+8,y+13,f'2.{i+1}  {t}',9,'b'); text(x+8,y+110,d,7,'r',GR)
-    if k=='frente': img((x+8,y+18,x+290,y+101),'su_fachada.png',(.18,0,.82,.82),'fit')
+    if k=='frente': img((x+8,y+18,x+290,y+101),'rn_fachada.png',(.1,0,.9,1),'fit')
     else: diagrama(x,y,k)
 
 # planos de la propuesta, generados del modelo a escala 1:50
@@ -213,15 +213,15 @@ box((800,1356,924,1512),fill=WH)
 img((806,1362,918,1506),'p3_112.png',None,'fit')
 
 section(1536,'04','imaginarios espaciales')
-img((18,1561,320,1771),'render.png'); img((324,1561,626,1771),'evento.png'); img((630,1561,932,1771),'su_fondo_cabinas.png')
-for x,t in ((18,'A / ingreso desde el shopping'),(324,'B / noche de evento'),(630,'C / cabinas en fila y puerta oculta')): text(x,1783,t,8,'m',GR)
+img((18,1561,320,1771),'rn_fachada.png'); img((324,1561,626,1771),'rn_consola.png'); img((630,1561,932,1771),'rn_cabinas.png')
+for x,t in ((18,'A / ingreso desde el shopping'),(324,'B / consola de DJ y caja'),(630,'C / cabinas en fila y puerta oculta')): text(x,1783,t,8,'m',GR)
 
 box((0,1790,950,1900),fill=INK)
-img((18,1800,168,1890),'su_axonometrica.png',(.2,0,.9,1)); img((176,1800,326,1890),'su_panel_de_ondas.png'); img((334,1800,484,1890),'su_lateral.png'); img((492,1800,642,1890),'su_fachada.png',(.2,0,.8,1))
+img((18,1800,168,1890),'rn_axo.png',(.15,0,.9,1)); img((176,1800,326,1890),'rn_ingreso.png'); img((334,1800,484,1890),'rn_material.png'); img((492,1800,642,1890),'rn_deposito.png')
 text(660,1830,'small tools.',22,'b',OR); text(660,1855,'big ideas.',22,'b',WH)
 text(660,1874,'proyecto académico conceptual',7.5,'m',LG); text(660,1886,'teenageengineering.pages.dev',7.5,'m',LG)
 box((842,1798,936,1892),fill=WH)
-P.insert_image(R(844,1800,934,1890),filename=OUT+'qr-teenageengineering.png')
+P.insert_image(R(844,1800,934,1890),filename=OUT+'qr-exploracion.png')
 
 os.makedirs(OUT+'lamina',exist_ok=True)
 doc.subset_fonts()
