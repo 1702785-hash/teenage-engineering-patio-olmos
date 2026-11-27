@@ -160,6 +160,7 @@ module TeenageDetalles
       box(g, x - 0.11, x + 0.11, y - 0.045, y + 0.045, z, z + 0.12, @metal)
       [-0.05, 0.05].each { |dx| cyl(g, [x + dx, y + s * 0.045, z + 0.06], [0, s, 0], 0.035, 0.008, @negro) }
     end
+    g
   end
 
   def panel_ondas
@@ -204,13 +205,8 @@ module TeenageDetalles
   def isla_dj
     g = grupo('R_Isla DJ y caja', 'Consola DJ / caja')
     x = 11.075
-    # frente de tres panios retroiluminados con marco
-    box(g, x, x + 0.012, 3.03, 4.15, 0.40, 1.22, @luz_naranja)
-    [3.0, 3.38, 3.77, 4.15].each { |y| box(g, x, x + 0.03, y, y + 0.03, 0.34, 1.29, @naranja) }
-    [0.34, 1.12, 1.26].each { |z| box(g, x, x + 0.03, 2.99, 4.19, z, z + 0.03, @naranja) }
-    box(g, x + 0.012, x + 0.022, 3.03, 4.15, 0.40, 0.425, @luz)
-    [3.045, 4.12].each { |y| box(g, x + 0.012, x + 0.022, y, y + 0.02, 0.42, 1.10, @luz) }
-    texto(g, 'teenage engineering', [x + 0.032, 3.86, 0.50], 0.045, :x, @negro)
+    # frente liso retroiluminado, de borde a borde
+    box(g, x, x + 0.035, 2.99, 4.19, 0.34, 1.29, @luz_naranja)
     # equipamiento sobre la consola
     [[3.07, 3.45], [3.73, 4.11]].each do |ya, yb|
       box(g, 10.62, 10.95, ya, yb, 1.29, 1.35, @negro)
@@ -223,11 +219,11 @@ module TeenageDetalles
 
   def cabinas
     z0 = 0.49
-    [[2.45, '01'], [3.67, '02']].each do |y0, num|
+    [[6.95, '01'], [5.65, '02']].each do |xa, num|
+      y0 = 3.055
       g = grupo('R_Cabinas deep testing', "Cabina deep testing #{num}")
       y1 = y0 + 1.07
-      xa = BACK
-      xb = BACK + 1.05
+      xb = xa + 1.05
       zt = z0 + 2.35
       box(g, xa, xb, y0, y1, z0, z0 + 0.06, @negro)
       box(g, xa, xb, y0, y1, zt - 0.14, zt, @negro)
@@ -241,10 +237,13 @@ module TeenageDetalles
       [y0 + 0.07, y1 - 0.09].each { |y| box(g, xa + 0.04, xa + 0.06, y, y + 0.02, z0 + 0.15, zt - 0.2, @luz_naranja) }
       # repisa de prueba a 1,05 m, equipo, auriculares y banqueta
       box(g, xa + 0.04, xa + 0.42, y0 + 0.12, y1 - 0.12, z0 + 1.02, z0 + 1.05, @naranja)
-      producto(xa + 0.24, (y0 + y1) / 2, z0 + 1.05, 1, 0)
+      equipo = producto(xa + 0.24, (y0 + y1) / 2, z0 + 1.05, 1, 0)
       cyl(g, [xa + 0.70, (y0 + y1) / 2, z0 + 0.06], [0, 0, 1], 0.025, 0.55, @metal)
       cyl(g, [xa + 0.70, (y0 + y1) / 2, z0 + 0.61], [0, 0, 1], 0.17, 0.05, @negro)
       texto(g, "deep testing #{num}", [xb + 0.003, (y0 + y1) / 2, zt - 0.07], 0.06, :x, @blanco)
+      giro = Geom::Transformation.rotation(p3(xa + 0.525, (y0 + y1) / 2, 0), Geom::Vector3d.new(0, 0, 1), 90.degrees)
+      g.transform!(giro)
+      equipo.transform!(giro)
     end
   end
 
@@ -286,9 +285,67 @@ module TeenageDetalles
     end
   end
 
+  # sector del personal: tabique con puerta escondida, deposito y banio
+  def sector_tecnico
+    g = grupo('R_Sector tecnico', 'Tabique con puerta escondida')
+    z0 = 0.49
+    box(g, BACK, BACK + 0.004, L_IN + DEP, 3.37, z0, CEIL, @muro)
+    # tabique de 15 cm alineado con el muro existente; vano de 0,90 x 2,10
+    box(g, 4.33, 4.484, 3.37, 4.05, z0, CEIL, @muro)
+    box(g, 4.33, 4.484, 4.95, 5.56, z0, CEIL, @muro)
+    box(g, 4.33, 4.484, 4.05, 4.95, z0 + 2.10, CEIL, @muro)
+    puerta = grupo('R_Sector tecnico', 'Puerta escondida')
+    box(puerta, 4.439, 4.484, 4.058, 4.942, z0 + 0.008, z0 + 2.092, @muro)
+    box(puerta, 4.484, 4.488, 4.15, 4.17, z0 + 0.95, z0 + 1.15, @metal)
+
+    d = grupo('R_Sector tecnico', 'Deposito - estanteria de stock')
+    [2.40, 3.00, 3.60, 4.20].each { |x| box(d, x, x + 0.03, 3.47, 3.87, z0, z0 + 2.25, @negro) }
+    [0.10, 0.55, 1.00, 1.45, 1.90].each_with_index do |h, n|
+      box(d, 2.40, 4.23, 3.47, 3.87, z0 + h, z0 + h + 0.025, @metal)
+      3.times do |i|
+        x = 2.46 + i * 0.60
+        alto = [0.34, 0.28, 0.30, 0.24, 0.22][n]
+        [0.0, 0.27].each { |dx| box(d, x + dx, x + dx + 0.24, 3.52, 3.83, z0 + h + 0.025, z0 + h + 0.025 + alto, (i + n) % 3 == 0 ? @naranja : @blanco) }
+      end
+    end
+
+    k = grupo('R_Sector tecnico', 'Deposito - lockers del personal')
+    4.times do |i|
+      2.times do |j|
+        x = 2.38 + i * 0.22
+        z = z0 + 0.10 + j * 0.90
+        box(k, x, x + 0.21, 5.11, 5.56, z, z + 0.88, @blanco)
+        box(k, x + 0.16, x + 0.175, 5.095, 5.11, z + 0.40, z + 0.50, @negro)
+      end
+    end
+
+    t = grupo('R_Sector tecnico', 'Deposito - mesa de carga y reparacion')
+    box(t, 3.32, 4.25, 5.01, 5.56, z0 + 0.86, z0 + 0.90, @naranja)
+    box(t, 3.34, 3.78, 5.05, 5.54, z0 + 0.10, z0 + 0.86, @blanco)
+    [4.19].each { |x| box(t, x, x + 0.04, 5.03, 5.07, z0, z0 + 0.86, @negro) }
+    box(t, 3.32, 4.25, 5.32, 5.56, z0 + 1.40, z0 + 1.43, @metal)
+    box(t, 3.32, 4.25, 5.545, 5.56, z0 + 1.00, z0 + 1.30, @acustico)
+    box(t, 3.42, 3.72, 5.12, 5.34, z0 + 0.90, z0 + 0.94, @blanco)
+    6.times { |i| box(t, 3.38 + i * 0.14, 3.47 + i * 0.14, 5.36, 5.50, z0 + 1.43, z0 + 1.59, @negro) }
+    cyl(t, [4.05, 5.30, z0 + 0.90], [0, 0, 1], 0.012, 0.35, @metal)
+    box(t, 3.98, 4.12, 5.20, 5.32, z0 + 1.23, z0 + 1.27, @negro)
+
+    b = grupo('R_Sector tecnico', 'Banio del personal')
+    box(b, 2.23, 2.31, 3.22, 4.15, z0, z0 + 2.4, @blanco)
+    box(b, 2.23, 2.31, 4.95, 5.56, z0, z0 + 2.4, @blanco)
+    box(b, 2.23, 2.31, 4.15, 4.95, z0 + 2.05, z0 + 2.4, @blanco)
+    box(b, 2.245, 2.285, 4.155, 4.945, z0 + 0.01, z0 + 2.04, @metal)
+    # inodoro y lavatorio
+    box(b, 0.73, 0.93, 4.75, 5.15, z0 + 0.40, z0 + 0.80, @blanco)
+    cyl(b, [1.17, 4.95, z0], [0, 0, 1], 0.17, 0.40, @blanco)
+    box(b, 0.93, 1.17, 4.83, 5.07, z0, z0 + 0.38, @blanco)
+    box(b, 0.73, 1.13, 3.55, 4.05, z0 + 0.80, z0 + 0.92, @blanco)
+    cyl(b, [0.80, 3.80, z0 + 0.92], [0, 0, 1], 0.015, 0.22, @metal)
+    box(b, 0.73, 0.745, 3.55, 4.05, z0 + 1.15, z0 + 1.85, @vidrio)
+  end
+
   def marca
     g = grupo('R_Marca', 'Identidad Teenage Engineering')
-    box(g, BACK, BACK + 0.004, L_IN + DEP, R_IN - DEP, 0.49, CEIL, @muro)
     # cartel de fachada
     texto(g, 'teenage engineering', [FRONT + 0.025, 3.59, 3.45], 0.24, :x, @negro)
     onda_grafica(g, FRONT + 0.015, 3.59, 3.13, 1.6, 0.16, @naranja)
@@ -304,7 +361,8 @@ module TeenageDetalles
 
   def escena(nombre, ojo, mira, fov, ocultas = [], persp = true, alto = nil)
     @model.layers.each { |l| l.visible = !(['00_ANTERIOR (oculto)', 'CAD', 'Incendio', 'Inst. Aire', 'Posibles Vigas'] + ocultas).include?(l.name) }
-    cam = Sketchup::Camera.new(p3(*ojo), p3(*mira), Geom::Vector3d.new(0, 0, 1), persp)
+    arriba = nombre.start_with?('Planta') ? Geom::Vector3d.new(0, 1, 0) : Geom::Vector3d.new(0, 0, 1)
+    cam = Sketchup::Camera.new(p3(*ojo), p3(*mira), arriba, persp)
     persp ? cam.fov = fov : cam.height = alto.m
     @model.active_view.camera = cam
     pg = @model.pages.add(nombre)
@@ -335,6 +393,7 @@ module TeenageDetalles
     franjas_piso
     isla_dj
     cabinas
+    sector_tecnico
     fondo_izquierdo
     cielorraso
     marca
@@ -348,10 +407,16 @@ module TeenageDetalles
     @model.shadow_info['Dark'] = 70
     escena('Fachada', [20.5, 3.59, 1.65], [10.0, 3.59, 1.75], 48)
     escena('Ingreso', [14.9, 3.59, 1.65], [5.0, 3.59, 1.55], 64)
-    escena('Fondo cabinas', [8.6, 2.5, 2.05], [4.6, 3.7, 1.7], 62)
+    escena('Fondo cabinas', [9.4, 5.0, 2.15], [5.6, 3.3, 1.45], 72)
+    escena('Puerta escondida', [6.0, 5.0, 2.0], [4.4, 4.2, 1.6], 78)
     escena('Lateral', [13.6, 2.35, 1.9], [8.6, 5.0, 1.45], 66)
     escena('Panel de ondas', [12.6, 4.7, 1.9], [8.8, 2.0, 1.6], 62)
     escena('Axonometrica', [22.0, -6.0, 13.0], [7.8, 3.6, 0.8], 30, ['R_Cielorraso', 'Techo', 'Cielorraso shopping', 'R_Luces'], false, 9.5)
+    escena('Planta sector tecnico', [7.4, 3.59, 20.0], [7.4, 3.59, 0.0], 30, ['R_Cielorraso', 'Techo', 'Cielorraso shopping', 'R_Luces'], false, 8.6)
+    escena('Consola DJ', [13.2, 2.5, 1.95], [10.6, 3.65, 0.9], 52)
+    escena('Deposito stock', [4.2, 5.0, 2.15], [2.9, 3.6, 1.1], 92)
+    escena('Deposito lockers', [4.15, 3.95, 2.15], [3.0, 5.4, 1.1], 92)
+    escena('Planta deposito', [2.55, 4.39, 20.0], [2.55, 4.39, 0.0], 30, ['R_Cielorraso', 'Techo', 'Cielorraso shopping', 'R_Luces'], false, 2.9)
     @model.pages.selected_page = @model.pages['Ingreso']
     ok = @model.save(salida)
     "ok=#{ok} ocultos=#{ocultos} grupos=#{@model.entities.grep(Sketchup::Group).size}"

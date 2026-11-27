@@ -19,4 +19,6 @@ Los PDF de la cátedra y del grupo están en `fuentes-lamina/`; los recortes que
 
 Instrucciones para editar y publicar la web: `INSTRUCCIONES.md`.
 
-Diseño vigente: `modelo/detalles/`. Sus planos se generan con `herramientas/esc3.py` y `cotas3.py`; `vistas/` y la web muestran la versión anterior.
+Diseño vigente: `modelo/detalles/`. Sus planos se generan con `herramientas/esc3.py` y `cotas3.py`; Las vistas base vigentes están en `capturas/`; la carpeta `vistas/` es de una versión anterior.
+
+Versión 3 del diseño: consola de frente liso, cabinas en fila, puerta escondida, depósito y baño del personal.
