@@ -35,12 +35,11 @@ export const scenes = [
   {
     id: 'servicio',
     media: [['v3/puerta-render.jpg', 'Puerta enrasada del personal'], ['v3/deposito-render.jpg', 'Depósito del personal']],
-    extra: [['v3/vista_planta_sector_tecnico.png', 'Planta del depósito y baño']],
   },
   {
     id: 'espacio', model: 'visor.html',
     media: [['01_planta.png', 'Planta arquitectónica acotada']],
-    extra: [['02_corte_longitudinal.png', 'Corte longitudinal acotado'], ['03_corte_transversal.png', 'Corte transversal acotado']],
+    extra: [['02_corte_longitudinal.png', 'Corte longitudinal acotado'], ['03_corte_transversal.png', 'Corte transversal acotado'], ['v3/vista_planta_sector_tecnico.png', 'Planta del depósito y baño']],
   },
   {
     id: 'galeria', title: 'No diseñamos una tienda para exhibir instrumentos.\nDiseñamos un espacio que funciona como uno.',

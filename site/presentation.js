@@ -1,4 +1,4 @@
-﻿import { scenes } from './scenes.js?v=auditoria';
+﻿import { scenes } from './scenes.js?v=planos';
 
 const project = document.querySelector('#project');
 const assets = 'assets/';
