@@ -12,8 +12,11 @@ Web: https://teenageengineering.pages.dev/
 | `vistas/` | Vistas base para renderizar |
 | `lamina/` | Lámina 60 x 120 cm |
 | `fuentes-lamina/` | PDF de la cátedra y del grupo que usa la lámina |
+| `modelo/detalles/` | Modelo SketchUp 2023 con los detalles del diseño, su export Collada, el script Ruby y vistas |
 | `herramientas/` | Scripts de Python que generan planos, vistas y lámina (se ejecutan desde esa carpeta; requieren numpy, pillow, pymupdf y fuentes de Windows) |
 
 Los PDF de la cátedra y del grupo están en `fuentes-lamina/`; los recortes que usa la lámina, en `herramientas/lam_img/`. Los scripts no se probaron desde un clon.
 
 Instrucciones para editar y publicar la web: `INSTRUCCIONES.md`.
+
+Diseño vigente: `modelo/detalles/`. Sus planos se generan con `herramientas/esc3.py` y `cotas3.py`; `vistas/` y la web muestran la versión anterior.
