@@ -41,7 +41,7 @@ P.show_pdf_page(R(0,0,950,57),G,2,clip=R(0,0,950,57))
 
 # portada
 box((0,57,950,214),fill=INK)
-img((520,57,950,214),'p3_106.png',(0,.1,1,.66))
+img((520,57,950,214),'render.png',(.2,.2,.8,.72))
 text(18,104,'teenage',50,'b',WH); text(18,147,'engineering.',50,'b',WH)
 text(20,176,'arquitectura que ',19,'b',WH); text(20+FO['b'].text_length('arquitectura que ',19),176,'suena.',19,'b',OR)
 text(20,198,'UN INSTRUMENTO MUSICAL HABITABLE / PATIO OLMOS · CÓRDOBA',8.5,'m',LG)
@@ -112,9 +112,9 @@ for (x,y) in ((14,722),(480,722),(14,926),(480,926),(14,1130),(480,1130)): box((
 
 at,w,h=plano('planta',16,740,'PLANTA')
 cota((at((.73,0,0))[0],734),(at((4.33,0,0))[0],734),'3,60'); cota((at((4.48,0,0))[0],734),(at((14.12,0,0))[0],734),'9,64')
-for p,t in (((13.3,3.6,0),'±0,00'),((11.8,3.6,0),'+0,19'),((10.0,5.0,0),'+0,34'),((6.9,4.8,0),'+0,49'),((2.6,4.6,0),'testeo')):
+for p,t in (((13.3,3.6,0),'±0,00'),((11.8,3.6,0),'+0,19'),((10.0,5.0,0),'+0,34'),((6.9,4.8,0),'+0,49'),((5.75,4.75,0),'testing')):
     q=at(p); text(q[0]-10,q[1],t,6.5,'m')
-ya=at((0,3.6,0))[1]
+ya=at((0,3.2,0))[1]
 for xx in (22,466):
     line((xx-6,ya),(xx+6,ya),INK,1); marca(xx,ya-9,'B'); marca(xx,ya+9,'A')
 qx=at((10.0,0,0))[0]
@@ -130,8 +130,8 @@ for name,x,t,sg in (('corteBB',16,'CORTE B-B',1),('corteAA',482,'CORTE A-A',-1))
     at,w,h=plano(name,x,944,t)
     a=at((4.48,3.6,0)); b2=at((14.12,3.6,0)); x0,x1=sorted((a[0],b2[0]))
     cota((x0,1092),(x1,1092),'9,64')
-    xc=at((6.9,3.6,0))[0]
-    cota((xc,at((6.9,3.6,3.8))[1]),(xc,at((6.9,3.6,.49))[1]),'3,31',True)
+    xc=at((5.9,3.6,0))[0]
+    cota((xc,at((6.9,3.6,3.55))[1]),(xc,at((6.9,3.6,.49))[1]),'3,06',True)
     for p,tt in (((13.3,3.6,.12),'±0,00'),((11.8,3.6,.24),'+0,19'),((10.0,3.6,.06),'+0,34'),((6.2,3.6,.12),'+0,49')):
         q=at(p); text(q[0]-10,q[1],tt,6,'m')
     rotulo(x+10,1108,t)
@@ -147,23 +147,23 @@ text(492,1319,'AXONOMÉTRICA DE LA PROPUESTA',9.5,'b')
 
 box((14,1340,938,1528),fill=INK)
 text(28,1364,'materialidad',14,'b',WH)
-for i,(c,t) in enumerate(((col('a9a8a3'),'cemento alisado\npisos y niveles'),(col('77766f'),'microcemento\nmuros'),(col('ecebe6'),'módulos blancos\nexhibición'),(OR,'policarbonato\nisla con luz'))):
+for i,(c,t) in enumerate(((col('a9a8a3'),'cemento alisado\npisos y niveles'),(col('77766f'),'microcemento\nmuros'),(col('ecebe6'),'nichos metálicos\ncon luz'),(OR,'policarbonato\nisla con luz'))):
     x=28+i*108; box((x,1376,x+98,1460),fill=c,rad=.12)
     for a_,b_ in ((x+7,1383),(x+91,1383),(x+7,1453),(x+91,1453)): dot(a_,b_,2,INK)
     para((x,1470,x+106,1502),t,7.4,'m',LG)
 line((470,1356),(470,1512),col('464646'))
 text(486,1364,'iluminación',14,'b',WH)
-for i,(k,t) in enumerate((('L1','Proyectores sobre riel negro: luz general y focal.'),('L2','LED cálido en repisas que destaca cada dispositivo.'),('L3','LED bajo los escalones: marca niveles y recorrido.'),('L4','Isla naranja retroiluminada: foco desde el ingreso.'))):
+for i,(k,t) in enumerate((('L1','Dos rieles con spots y gargantas de luz perimetrales.'),('L2','LED cálido en los nichos que destaca cada dispositivo.'),('L3','LED bajo los escalones: marca niveles y recorrido.'),('L4','Isla naranja retroiluminada: foco desde el ingreso.'))):
     y=1380+i*32; box((486,y,508,y+16),fill=OR,rad=.3); text(491,y+11.5,k,8.5,'m',INK); para((516,y+1,790,y+30),t,7.6,'r',WH,1.15)
 box((800,1356,924,1512),fill=WH)
 img((806,1362,918,1506),'p3_112.png',None,'fit')
 
 section(1536,'04','imaginarios espaciales')
-img((18,1561,320,1771),'p3_105.png'); img((324,1561,626,1771),'p3_106.png'); img((630,1561,932,1771),'p3_104.png',(0,0,.74,1))
-for x,t in ((18,'A / frente desde el shopping'),(324,'B / ingreso e isla de contacto'),(630,'C / vista superior')): text(x,1783,t,8,'m',GR)
+img((18,1561,320,1771),'render.png'); img((324,1561,626,1771),'evento.png'); img((630,1561,932,1771),'su_fondo_cabinas.png')
+for x,t in ((18,'A / ingreso desde el shopping'),(324,'B / noche de evento'),(630,'C / cabinas de deep testing')): text(x,1783,t,8,'m',GR)
 
 box((0,1790,950,1900),fill=INK)
-img((18,1800,168,1890),'p2_533.png'); img((176,1800,326,1890),'p3_103.png'); img((334,1800,484,1890),'p3_102.png'); img((492,1800,642,1890),'p3_107.png')
+img((18,1800,168,1890),'su_axonometrica.png',(.2,0,.9,1)); img((176,1800,326,1890),'su_panel_de_ondas.png'); img((334,1800,484,1890),'su_lateral.png'); img((492,1800,642,1890),'su_fachada.png',(.2,0,.8,1))
 text(660,1830,'small tools.',22,'b',OR); text(660,1855,'big ideas.',22,'b',WH)
 text(660,1874,'proyecto académico conceptual',7.5,'m',LG); text(660,1886,'teenageengineering.pages.dev',7.5,'m',LG)
 box((842,1798,936,1892),fill=WH)
