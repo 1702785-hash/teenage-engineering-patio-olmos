@@ -53,7 +53,7 @@ for i,c in enumerate((WH,WH,WH,OR)):
 
 section(222,'01','concepto')
 head(18,257,'memoria descriptiva')
-para((18,267,262,420),'Un local para Teenage Engineering en Patio Olmos, Córdoba, pensado como un instrumento habitable. Nichos iluminados modulan los muros como una onda de sonido y los escalones marcan el avance desde el shopping.\nAl centro, una consola de DJ naranja retroiluminada anima los eventos y funciona como caja el resto del tiempo. Al fondo, dos cabinas vidriadas de deep testing permiten probar los equipos sin molestar a nadie.\nLa marca acompaña el recorrido en fachada, muros, piso y cabinas.',8)
+para((18,267,262,420),'Un local para Teenage Engineering en Patio Olmos, Córdoba, pensado como un instrumento habitable. Nichos iluminados modulan los muros como una onda de sonido y los escalones marcan el avance desde el shopping.\nAl centro, una consola de DJ naranja retroiluminada anima los eventos y funciona como caja el resto del tiempo. Detrás, en el mismo eje, dos cabinas vidriadas de deep testing permiten probar los equipos sin molestar. Una puerta oculta en el fondo lleva al depósito y baño del personal.',8)
 head(278,257,'concepto de marca')
 para((278,267,500,400),'Marca sueca que combina tecnología, ingeniería y diseño para desarrollar instrumentos electrónicos vinculados al sonido y la música. Su identidad se construye desde la simplicidad, la innovación y la experimentación: diseño preciso, interfaces intuitivas y estética minimalista. Un encuentro entre lo técnico y lo lúdico, donde cada dispositivo es una herramienta y también una invitación a explorar.',8)
 head(516,257,'usuario objetivo')
@@ -86,22 +86,22 @@ def diagrama(cx,cy,kind):
     # fondos segun el diagrama
     if kind=='zonas':
         zona(.73,4.33,3.22,5.56,MEDIO)
-        zona(4.48,5.9,1.61,5.56,SUAVE_OL); zona(5.9,8.9,1.61,2.6,SUAVE_OL)
+        zona(5.45,8.25,2.8,4.4,SUAVE_OL); zona(5.9,8.9,1.61,2.55,SUAVE_OL)
         zona(5.3,14.0,4.95,5.56,TENUE); zona(10.2,14.0,1.61,2.2,TENUE)
     elif kind=='acceso':
         zona(11.07,14.12,1.61,5.56,TENUE); zona(4.48,11.07,1.61,5.56,MEDIO); zona(.73,4.33,3.22,5.56,col('6f6e69'))
     elif kind=='funcion':
         zona(.73,4.33,3.22,5.56,MEDIO); zona(4.48,9.01,1.61,5.56,SUAVE_OL); zona(9.01,14.12,1.61,5.56,SUAVE_OR)
     elif kind=='foco':
-        for x,y,r_ in ((10.04,3.59,(30,22)),(5.0,3.59,(26,18)),(9.5,1.9,(15,10))):
+        for x,y,r_ in ((10.04,3.59,(30,22)),(6.85,3.59,(34,25)),(9.5,1.9,(15,10))):
             p=pt(x,y)
             for rr,c in zip(r_,(col('ffe3d6'),col('ffc3a5'))): dot(p[0],p[1],rr,c)
     # envolvente
     contorno=[(14.12,5.56),(.73,5.56),(.73,3.22),(4.48,3.22),(4.48,1.61),(14.12,1.61)]
     for u,v in zip(contorno,contorno[1:]): line(pt(*u),pt(*v),INK,2.2)
-    line(pt(4.4,3.22),pt(4.4,5.56),INK,1.4)
+    line(pt(4.4,3.22),pt(4.4,4.05),INK,1.4); line(pt(4.4,4.95),pt(4.4,5.56),INK,1.4); line(pt(2.27,3.22),pt(2.27,4.15),INK,1); line(pt(2.27,4.95),pt(2.27,5.56),INK,1)
     # piezas
-    for y0,y1 in ((2.45,3.52),(3.67,4.74)): zona(4.48,5.53,y0,y1,OL if kind in('zonas','foco','funcion') else WH,INK)
+    for x0,x1 in ((5.65,6.72),(6.95,8.02)): zona(x0,x1,3.06,4.12,OL if kind in('zonas','foco','funcion') else WH,INK)
     zona(9.01,11.07,2.99,4.19,OR,INK)
     zona(9.0,10.0,1.61,1.95,OR)
     zona(6.2,8.6,1.61,2.05,WH,INK)
@@ -110,20 +110,20 @@ def diagrama(cx,cy,kind):
     for x in (9.01,11.07,12.53): line(pt(x,1.61),pt(x,5.56),col('8a8a86'),.4)
     line(pt(14.7,1.8),pt(14.7,5.4),OR,1)
     if kind=='zonas':
-        rot(2.5,4.4,'apoyo'); rot(6.7,3.6,'deep testing'); rot(7.4,2.35,'prueba',size=5.6)
+        rot(3.3,4.4,'depósito',size=5.8); rot(1.5,4.4,'baño',size=5.8); rot(6.85,4.62,'deep testing',size=5.8); rot(7.4,2.35,'prueba',size=5.6)
         rot(10.04,4.55,'consola DJ / caja'); rot(12.6,4.7,'exhibición',size=5.8); rot(12.6,3.6,'ingreso',GR)
     elif kind=='recorrido':
-        flecha([(14.5,4.7),(5.9,4.7),(5.75,4.2)]); flecha([(5.75,3.0),(6.9,2.4)]); flecha([(7.6,2.4),(8.85,3.3)]); flecha([(9.3,2.55),(14.5,2.55)],INK)
-        rot(12.6,4.25,'1 vistazo'); rot(6.45,3.7,'2 escucha',size=5.8); rot(7.4,2.95,'3 prueba',size=5.8); rot(12.4,3.0,'4 caja y salida',size=5.8)
+        flecha([(14.5,4.7),(7.5,4.7),(7.5,4.25)]); flecha([(6.2,3.0),(6.9,2.4)]); flecha([(7.9,2.4),(8.85,3.2)]); flecha([(9.3,2.55),(14.5,2.55)],INK)
+        rot(12.6,4.25,'1 vistazo'); rot(5.2,4.7,'2 escucha',size=5.8); rot(7.4,2.8,'3 prueba',size=5.8); rot(12.4,3.0,'4 caja y salida',size=5.8)
     elif kind=='acceso':
-        rot(12.6,3.6,'público'); rot(7.4,3.6,'semipúblico'); rot(2.5,4.4,'privado',WH)
+        rot(12.6,3.6,'público'); rot(7.4,3.6,'semipúblico'); rot(2.5,4.4,'privado (staff)',WH,5.8)
     elif kind=='foco':
-        rot(10.04,4.65,'consola'); rot(6.5,3.6,'cabinas'); rot(9.5,2.35,'panel de ondas',size=5.8)
+        rot(10.04,4.65,'consola'); rot(6.85,4.65,'cabinas'); rot(9.5,2.35,'panel de ondas',size=5.8)
     elif kind=='funcion':
-        rot(2.5,4.4,'apoyo'); rot(7.2,3.6,'prueba y escucha'); rot(12.6,3.6,'exhibición'); rot(10.04,4.6,'cobro')
-cells=[('zonificación general','zonas','Cabinas al fondo, consola al centro y nichos en ambos muros.'),
+        rot(2.5,4.4,'personal'); rot(6.85,4.65,'prueba y escucha',size=5.8); rot(12.6,3.6,'exhibición'); rot(10.04,4.6,'cobro')
+cells=[('zonificación general','zonas','Consola y cabinas en un eje central, nichos en ambos muros.'),
  ('recorrido y circulaciones','recorrido','Del primer vistazo a la escucha, la prueba y la caja.'),
- ('grados de acceso','acceso','Público al ingreso, semipúblico al centro, apoyo privado.'),
+ ('grados de acceso','acceso','Público, semipúblico y sector del personal tras la puerta oculta.'),
  ('interacción y atracción','foco','Consola, cabinas y panel de ondas guían la mirada.'),
  ('distribución funcional','funcion','La consola de DJ funciona como caja cuando no hay eventos.'),
  ('frente comercial','frente','Frente abierto: conexión visual con el shopping.')]
@@ -166,7 +166,7 @@ for (x,y) in ((14,722),(480,722),(14,926),(480,926),(14,1130),(480,1130)): box((
 
 at,w,h=plano('planta',16,740,'PLANTA')
 cota((at((.73,0,0))[0],734),(at((4.33,0,0))[0],734),'3,60'); cota((at((4.48,0,0))[0],734),(at((14.12,0,0))[0],734),'9,64')
-for p,t in (((13.3,3.6,0),'±0,00'),((11.8,3.6,0),'+0,19'),((10.0,5.0,0),'+0,34'),((6.9,4.8,0),'+0,49'),((6.6,3.6,0),'cabinas')):
+for p,t in (((13.3,3.6,0),'±0,00'),((11.8,3.6,0),'+0,19'),((10.0,5.0,0),'+0,34'),((6.9,4.8,0),'+0,49'),((4.95,4.5,0),'oculta'),((3.3,4.4,0),'depósito'),((1.4,4.0,0),'baño')):
     q=at(p); text(q[0]-10,q[1],t,6.5,'m')
 ya=at((0,3.2,0))[1]
 for xx in (22,466):
@@ -214,7 +214,7 @@ img((806,1362,918,1506),'p3_112.png',None,'fit')
 
 section(1536,'04','imaginarios espaciales')
 img((18,1561,320,1771),'render.png'); img((324,1561,626,1771),'evento.png'); img((630,1561,932,1771),'su_fondo_cabinas.png')
-for x,t in ((18,'A / ingreso desde el shopping'),(324,'B / noche de evento'),(630,'C / cabinas de deep testing')): text(x,1783,t,8,'m',GR)
+for x,t in ((18,'A / ingreso desde el shopping'),(324,'B / noche de evento'),(630,'C / cabinas en fila y puerta oculta')): text(x,1783,t,8,'m',GR)
 
 box((0,1790,950,1900),fill=INK)
 img((18,1800,168,1890),'su_axonometrica.png',(.2,0,.9,1)); img((176,1800,326,1890),'su_panel_de_ondas.png'); img((334,1800,484,1890),'su_lateral.png'); img((492,1800,642,1890),'su_fachada.png',(.2,0,.8,1))
