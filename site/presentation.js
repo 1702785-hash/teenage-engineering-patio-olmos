@@ -6,7 +6,7 @@ const viewerImage = document.querySelector('#viewer-image');
 const viewerTitle = document.querySelector('#viewer-title');
 const qrLink = document.querySelector('#qr-link');
 const assets = 'assets/';
-const sceneNumber = index => String(index + 1).padStart(2, '0');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -17,21 +17,23 @@ function element(tag, className, text) {
 
 function showImage(src, title, qr = false) {
   viewerImage.src = src;
-  viewerImage.alt = qr ? 'Código QR del modo exploración' : title;
+  viewerImage.alt = qr ? 'Código QR del proyecto' : title;
   viewerTitle.textContent = title;
   qrLink.hidden = !qr;
   viewer.classList.toggle('qr', qr);
   viewer.showModal();
 }
 
-function figure([file, caption], eager) {
+function figure([file, caption, alternate], eager) {
   const node = element('figure', file ? '' : 'pending');
   if (!file) {
     node.append(element('span', 'placeholder', 'Visual pendiente'));
   } else if (/\.(mp4|webm)$/i.test(file)) {
-    const video = element('video');
+    const video = element('video', 'inline-video');
     video.src = assets + file;
     video.muted = true;
+    video.defaultMuted = true;
+    if (alternate) video.poster = assets + alternate;
     video.loop = true;
     video.playsInline = true;
     video.controls = true;
@@ -48,7 +50,14 @@ function figure([file, caption], eager) {
     image.loading = eager ? 'eager' : 'lazy';
     image.decoding = 'async';
     if (eager) image.fetchPriority = 'high';
-    button.append(image);
+    if (alternate) {
+      const picture = element('picture');
+      const source = element('source');
+      source.media = '(prefers-reduced-motion: no-preference)';
+      source.srcset = assets + alternate;
+      picture.append(source, image);
+      button.append(picture);
+    } else button.append(image);
     button.addEventListener('click', () => showImage(image.src, caption));
     node.append(button);
   }
@@ -56,25 +65,12 @@ function figure([file, caption], eager) {
   return node;
 }
 
-function rhythmGraphic() {
-  const graphic = element('div', 'rhythm-graphic');
-  graphic.setAttribute('aria-hidden', 'true');
-  const heights = [10, 18, 32, 12, 52, 81, 36, 58, 23, 12, 42, 67, 32, 77, 46, 18, 31, 60, 90, 51, 39, 21, 55, 32, 16, 8];
-  heights.forEach((height, index) => {
-    const bar = element('span');
-    bar.style.setProperty('--amplitude', height + '%');
-    bar.style.setProperty('--phase', index * -58 + 'ms');
-    graphic.append(bar);
-  });
-  return graphic;
-}
-
 function renderScene(scene, index) {
   const section = element('section', 'scene ' + scene.layout);
   section.id = scene.id;
   const frame = element('div', 'frame');
   const heading = element('div', 'heading');
-  heading.append(element('span', 'chapter', sceneNumber(index) + ' / ' + scene.label));
+  if (index === 0) heading.append(element('span', 'chapter', 'Teenage Engineering · Patio Olmos'));
   heading.append(element(index === 0 ? 'h1' : 'h2', '', scene.title));
   if (scene.subtitle) heading.append(element('p', 'subtitle', scene.subtitle));
   if (scene.terms) {
@@ -83,7 +79,7 @@ function renderScene(scene, index) {
     heading.append(terms);
   }
   if (scene.layout === 'closing') {
-    const qr = element('button', 'qr-button', 'Ver QR de exploración ↗');
+    const qr = element('button', 'qr-button', 'QR del proyecto ↗');
     qr.type = 'button';
     qr.addEventListener('click', () => showImage(assets + 'qr-exploracion.png', 'Escaneá para explorar el proyecto', true));
     heading.append(qr);
@@ -94,7 +90,6 @@ function renderScene(scene, index) {
     scene.media.forEach(item => visuals.append(figure(item, index === 0)));
     frame.append(visuals);
   }
-  if (scene.layout === 'rhythm') frame.append(rhythmGraphic());
   if (scene.layout === 'light') {
     const palette = element('div', 'palette');
     palette.setAttribute('aria-label', 'Paleta de materialidad');
@@ -143,10 +138,22 @@ if (location.hash) {
   target?.scrollIntoView({ behavior: 'instant' });
 }
 
+const visibleVideos = new Map();
 const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => entry.target.classList.toggle('active', entry.isIntersecting));
-}, { rootMargin: '-49% 0px -49% 0px' });
-sections.forEach(section => observer.observe(section));
+  for (const { target, isIntersecting } of entries) {
+    if (isIntersecting && !reducedMotion.matches && visibleVideos.get(target) !== false) {
+      target.play().catch(() => {});
+    } else if (!isIntersecting && visibleVideos.has(target)) {
+      visibleVideos.set(target, !target.paused);
+      target.pause();
+    }
+    if (!visibleVideos.has(target) && isIntersecting) visibleVideos.set(target, true);
+  }
+}, { threshold: 0.35 });
+project.querySelectorAll('video').forEach(video => observer.observe(video));
+reducedMotion.addEventListener('change', event => {
+  if (event.matches) project.querySelectorAll('video').forEach(video => video.pause());
+});
 
 viewer.addEventListener('click', event => {
   if (event.target === viewer) viewer.close();
