@@ -122,3 +122,5 @@ dialog.qr img { width: min(43vh, 74vw); image-rendering: pixelated; }
   .cover h1 { font-size: clamp(34px, 4.55vw, 92px); }
   .light .frame { grid-template-rows: minmax(0, 1fr) auto; }
 }
+
+.model { display: block; width: calc(100% - 2 * var(--edge)); height: min(78svh, 760px); min-height: 380px; margin: 0 var(--edge) 28px; border: 1px solid var(--rule); }

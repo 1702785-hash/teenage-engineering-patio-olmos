@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelo 3D · Teenage Engineering (proyecto académico)</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #e9e8e3; color: #17191c; font: 500 12px/1.3 Consolas, "Liberation Mono", monospace; }
+    canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+    nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 10px; }
+    button, a.boton { font: inherit; color: inherit; text-decoration: none; border: 1px solid #17191c; background: #f5f5f2; padding: 8px 11px; cursor: pointer; }
+    button[aria-pressed="true"] { background: #17191c; color: #f5f5f2; }
+    #auto[aria-pressed="true"] { background: #ff7027; color: #17191c; }
+    p { position: fixed; left: 12px; top: 10px; margin: 0; pointer-events: none; }
+    #activar { position: fixed; inset: 0; width: 100%; border: 0; background: #17191c14; display: none; align-items: center; justify-content: center; }
+    #activar span { background: #ff7027; padding: 12px 16px; }
+    .incrustado #activar { display: flex; }
+    .incrustado.activo #activar { display: none; }
+  </style>
+</head>
+<body>
+  <canvas aria-label="Modelo tridimensional del local. Arrastrá para girar; usá la rueda o dos dedos para acercar."></canvas>
+  <p id="estado" role="status">Cargando modelo…</p>
+  <button id="activar" type="button"><span>Explorar el modelo 3D</span></button>
+  <nav>
+    <button id="auto" type="button" aria-pressed="true">Recorrido automático</button>
+    <button type="button" data-vista="axo">Axonométrica</button>
+    <button type="button" data-vista="planta">Desde arriba</button>
+    <button type="button" data-capa="techo" aria-pressed="false">Techo</button>
+    <button type="button" data-capa="izquierdo" aria-pressed="true">Muro izq.</button>
+    <button type="button" data-capa="derecho" aria-pressed="true">Muro der.</button>
+    <button type="button" data-capa="frente" aria-pressed="true">Frente</button>
+  </nav>
+  <script src="visor.js"></script>
+</body>
+</html>

@@ -39,12 +39,12 @@
     extra: [['v3/vista_planta_sector_tecnico.png', 'Planta del depósito y baño']],
   },
   {
-    id: 'espacio', label: 'Organización espacial', title: 'Espacio en niveles', layout: 'plans',
+    id: 'espacio', label: 'Organización espacial', title: 'Espacio en niveles', layout: 'plans', model: 'visor.html',
     terms: ['Acceso a nivel', 'Plataformas', 'Test station'],
     media: [['v3/axonometrica-completa.png', 'Axonométrica general del proyecto', 'v3/axonometrica-animada.gif'], ['01_planta.png', 'Planta arquitectónica acotada']],
     copy: 'El frente abierto continúa el nivel del shopping. El desnivel existente permite ordenar el local longitudinal en plataformas profundas y habitables, con nichos y columnas a los lados y el área de escucha hacia el fondo.',
     extra: [['02_corte_longitudinal.png', 'Corte longitudinal acotado'], ['03_corte_transversal.png', 'Corte transversal acotado']],
-    links: [['planos_acotados.pdf', 'Planos acotados · PDF']],
+    links: [['planos_acotados.pdf', 'Planos acotados · PDF'], ['../visor.html', 'Modelo 3D a pantalla completa']],
   },
   {
     id: 'galeria', label: 'Cierre', title: 'No diseñamos una tienda para exhibir instrumentos. Diseñamos un espacio que funciona como uno.', layout: 'closing',

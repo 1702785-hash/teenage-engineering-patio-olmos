@@ -101,6 +101,13 @@ function renderScene(scene, index) {
     frame.append(palette);
   }
   section.append(frame);
+  if (scene.model) {
+    const model = element('iframe', 'model');
+    model.src = scene.model;
+    model.title = 'Modelo 3D interactivo del local';
+    model.loading = 'lazy';
+    section.append(model);
+  }
 
   const details = element('div', 'details');
   details.append(element('p', 'copy', scene.copy));
