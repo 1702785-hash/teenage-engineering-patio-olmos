@@ -100,27 +100,12 @@ for (const [index, scene] of scenes.entries()) {
     model.src = scene.model + '?integrado=1';
     model.title = 'Modelo 3D interactivo del local';
     model.loading = 'lazy';
-    model.inert = true;
-    const toggle = create('button', 'model-toggle', 'Explorar modelo 3D');
-    toggle.type = 'button';
-    toggle.setAttribute('aria-pressed', 'false');
-    function setModelActive(active) {
-      model.inert = !active;
-      toggle.textContent = active ? 'Volver al scroll' : 'Explorar modelo 3D';
-      toggle.setAttribute('aria-pressed', String(active));
-    }
-    toggle.addEventListener('click', () => setModelActive(model.inert));
-    window.addEventListener('message', event => {
-      if (event.origin !== location.origin || event.source !== model.contentWindow || event.data !== 'salir-visor-3d') return;
-      setModelActive(false);
-      toggle.focus({ preventScroll: true });
-    });
     const toolbar = create('div', 'model-toolbar');
     const sheet = create('a', 'sheet-link', 'Lámina PDF ↗');
     sheet.href = assets + 'lamina_teenage_60x120.pdf';
     sheet.target = '_blank';
     sheet.rel = 'noopener';
-    toolbar.append(toggle, sheet);
+    toolbar.append(sheet);
     panel.append(toolbar, model);
     section.append(panel);
   }
@@ -143,3 +128,17 @@ reducedMotion.addEventListener('change', syncVideos);
 document.addEventListener('visibilitychange', syncVideos);
 
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+
+// transiciones: cada imagen o video aparece al entrar en pantalla (y se repite al volver)
+if (!reducedMotion.matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      if (intersectionRatio >= .2) target.classList.add('shown');
+      else if (!isIntersecting) target.classList.remove('shown');
+    }
+  }, { threshold: [0, .2] });
+  for (const panel of [...project.querySelectorAll('figure.panel')].slice(1)) { // la portada se ve de inmediato
+    panel.classList.add('reveal');
+    reveal.observe(panel);
+  }
+}

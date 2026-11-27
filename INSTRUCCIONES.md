@@ -10,7 +10,7 @@ Desde la raíz del repositorio, ejecutá:
 python -m http.server 8791 --bind 127.0.0.1 --directory site
 ```
 
-Abrí la [landing local](http://127.0.0.1:8791/). La página muestra una imagen o un video por pantalla, con títulos solo en los momentos principales. Los planos y cortes se muestran completos sobre el fondo oscuro de la web. Los clips se reproducen sin audio mientras están en pantalla y se pueden pausar con clic o con el teclado. El visor se activa desde su botón y se desactiva con Escape o Volver al scroll. La lámina PDF se abre desde el visor.
+Abrí la [landing local](http://127.0.0.1:8791/). La página muestra una imagen o un video por pantalla, con títulos solo en los momentos principales. Los planos y cortes se muestran completos sobre el fondo oscuro de la web. Los clips se reproducen sin audio mientras están en pantalla y se pueden pausar con clic o con el teclado. El visor funciona directo y recorre el local solo; la rueda acerca recién después de hacer clic en el modelo (Escape o sacar el cursor la devuelve al desplazamiento). La lámina PDF se abre desde el visor.
 
 ## Editar el contenido
 

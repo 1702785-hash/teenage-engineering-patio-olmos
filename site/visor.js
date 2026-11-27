@@ -62,7 +62,7 @@
     }
     return { nombre, tris, opacos, aristas, pos: buffer(pos), nor: buffer(nor), col: buffer(col3), ari: buffer(ari), alfa: 1, visible: nombre !== 'techo' };
   });
-  estado.textContent = 'Arrastrá para girar · rueda o dos dedos para acercar';
+  estado.textContent = dentroDeLanding ? 'Arrastrá para girar · clic y rueda para acercar' : 'Arrastrá para girar · rueda o dos dedos para acercar';
 
   // camara: gira alrededor del centro del local (eje Z hacia arriba, ingreso en +X)
   const VISTAS = { axo: { giro: .75, alto: .72, zoom: 1 }, planta: { giro: Math.PI / 2, alto: 1.569, zoom: 1 } };
@@ -70,7 +70,7 @@
   const cam = { ...VISTAS.axo };
   let destino = null, reloj = 0, antes = performance.now();
   const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let animando = !reducido && !dentroDeLanding;
+  let animando = !reducido;
   auto.setAttribute('aria-pressed', animando);
 
   // recorrido: [segundos, vista, capas ocultas]
@@ -81,7 +81,6 @@
     [6, { giro: 1.0, alto: .8 }, ['techo', 'izquierdo', 'frente']],
     [7, { giro: Math.PI / 2, alto: 1.569 }, ['techo']],
     [6, { giro: .35, alto: .55 }, ['techo', 'izquierdo', 'derecho', 'frente']],
-    [5, { giro: .75, alto: .5 }, []],
   ];
   const total = PASOS.reduce((s, p) => s + p[0], 0);
   function capas(ocultas) {
@@ -91,6 +90,7 @@
     }
   }
   capas(['techo']);
+  for (const g of grupos) g.alfa = g.visible ? 1 : 0;
 
   function parar() { animando = false; destino = null; auto.setAttribute('aria-pressed', false); }
   auto.onclick = () => { animando = !animando; destino = null; reloj = 0; auto.setAttribute('aria-pressed', animando); };
@@ -117,7 +117,15 @@
     }
     punteros.set(e.pointerId, [e.clientX, e.clientY]);
   });
-  canvas.addEventListener('wheel', e => { e.preventDefault(); parar(); acercar(Math.exp(-e.deltaY * .0012)); }, { passive: false });
+  canvas.addEventListener('wheel', e => {
+    // dentro de la web la rueda sigue desplazando la pagina hasta que se hace clic en el modelo
+    if (dentroDeLanding && !document.body.classList.contains('activo') && !e.ctrlKey) {
+      e.preventDefault();
+      window.parent.scrollBy({ top: e.deltaY * (e.deltaMode === 1 ? 40 : 1), behavior: 'instant' });
+      return;
+    }
+    e.preventDefault(); parar(); acercar(Math.exp(-e.deltaY * .0012));
+  }, { passive: false });
 
   // dentro de la web: no capturar el desplazamiento de la pagina hasta que lo pidan
   if (window.self !== window.top && !dentroDeLanding) {
@@ -139,9 +147,13 @@
     if (key === '-') acercar(1 / 1.1);
   });
   if (dentroDeLanding) {
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') window.parent.postMessage('salir-visor-3d', location.origin);
-    });
+    canvas.style.touchAction = 'pan-y'; // un dedo en vertical desplaza la pagina
+    const activar = si => document.body.classList.toggle('activo', si);
+    canvas.addEventListener('pointerdown', () => activar(true));
+    document.documentElement.addEventListener('mouseleave', () => activar(false));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') { activar(false); canvas.blur(); } });
+    // el recorrido empieza desde el principio cuando el visor aparece en pantalla
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) reloj = 0; }, { threshold: .5 }).observe(canvas);
   }
 
   function matriz() {
