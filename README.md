@@ -11,8 +11,9 @@ Web: https://teenageengineering.pages.dev/
 | `planos/` | Planta y cortes acotados |
 | `vistas/` | Vistas base para renderizar |
 | `lamina/` | Lámina 60 x 120 cm |
+| `fuentes-lamina/` | PDF de la cátedra y del grupo que usa la lámina |
 | `herramientas/` | Scripts de Python que generan planos, vistas y lámina (se ejecutan desde esa carpeta; requieren numpy, pillow, pymupdf y fuentes de Windows) |
 
-La lámina usa además PDF y recortes de imágenes que no están en este repositorio.
+Los PDF de la cátedra y del grupo están en `fuentes-lamina/`; los recortes que usa la lámina, en `herramientas/lam_img/`. Los scripts no se probaron desde un clon.
 
 Instrucciones para editar y publicar la web: `INSTRUCCIONES.md`.
