@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -8,22 +8,29 @@
   <title>Arquitectura que suena · Teenage Engineering</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="presentation.css">
+  <link rel="stylesheet" href="pitch.css">
   <script type="module" src="presentation.js"></script>
+  <script type="module" src="pitch.js"></script>
 </head>
 <body>
   <header class="top">
     <a class="brand" href="#inicio" aria-label="Teenage Engineering, inicio"><i></i>teenage<br>engineering.</a>
     <span class="location">RETAIL EXPERIENCE <b>/</b> PATIO OLMOS, CÓRDOBA</span>
-    <a class="mode" id="mode" href="?modo=presentacion">Presentación ↗</a>
+    <button class="mode" id="mode" type="button" aria-haspopup="dialog">Presentar</button>
   </header>
   <main id="project"></main>
-  <nav class="transport" id="transport" aria-label="Controles de presentación" hidden>
-    <button id="prev" type="button" aria-label="Escena anterior">←</button>
-    <span id="progress" aria-live="polite"></span>
-    <div class="meter" id="meter" aria-hidden="true"></div>
-    <button id="next" type="button" aria-label="Escena siguiente">→</button>
-    <button id="fullscreen" type="button" aria-label="Activar pantalla completa" title="Pantalla completa">⛶</button>
-  </nav>
+  <dialog id="pitch" aria-label="Presentación de Arquitectura que suena">
+    <div id="pitch-stage" tabindex="-1"></div>
+    <nav class="pitch-controls" aria-label="Controles de presentación">
+      <button type="button" data-action="prev" aria-label="Escena anterior" disabled>←</button>
+      <output aria-live="polite">01 / 09</output>
+      <button type="button" data-action="next" aria-label="Escena siguiente" disabled>→</button>
+      <button type="button" data-action="auto" aria-label="Avance automático (A)" aria-pressed="false">Auto</button>
+      <button type="button" data-action="fullscreen" aria-label="Pantalla completa (F)">⛶</button>
+      <button type="button" data-action="close" aria-label="Salir de la presentación (Esc)">×</button>
+    </nav>
+    <small class="pitch-credit pitch-academic">Proyecto académico · No oficial</small>
+  </dialog>
   <dialog id="viewer" aria-labelledby="viewer-title">
     <form method="dialog"><button type="submit" aria-label="Cerrar">×</button></form>
     <img id="viewer-image" alt="">

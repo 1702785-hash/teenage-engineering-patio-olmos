@@ -10,18 +10,16 @@ Desde la raíz del repositorio, ejecutá:
 python -m http.server 8791 --bind 127.0.0.1 --directory site
 ```
 
-- [Presentación](http://127.0.0.1:8791/?modo=presentacion). Usá scroll, flechas, Page Up y Page Down. Inicio y Fin saltan a los extremos. El botón ⛶ activa la pantalla completa si el navegador la admite. El avance es manual.
+- [Presentación](http://127.0.0.1:8791/?modo=presentacion). También se abre con el botón **Presentar** desde exploración. Usá las flechas o la barra espaciadora para avanzar, o tocá/deslizá sobre la escena. A activa o pausa el avance automático, F alterna pantalla completa y Esc sale.
 - [Exploración](http://127.0.0.1:8791/?modo=exploracion). El índice lleva a cada sección. Tocá o hacé clic en una imagen para ampliarla.
-- El QR del cierre lleva a la URL pública de exploración. El QR impreso anterior lleva a la raíz, que también abre ese modo.
+- El QR de exploración lleva a la URL pública. El QR impreso anterior lleva a la raíz, que también abre exploración.
 
 ## Editar escenas
 
-El contenido de las siete escenas está en `site/scenes.js`. Los recursos se guardan en `site/assets/`. El resto de la web se construye a partir de ese archivo.
-
-- `media` contiene los visuales principales compartidos por ambos modos. `extra` contiene la galería complementaria de exploración.
-- Cada visual se escribe como `['archivo.webp', 'Epígrafe descriptivo']`. Para completar un recurso pendiente, reemplazá el `null` por el nombre del archivo.
-- WebP y JPG funcionan para imágenes. MP4 y WebM aparecen con controles de reproducción, en silencio y en bucle. Mantené cada archivo por debajo de 25 MB y evitá espacios en los nombres nuevos.
-- `copy` contiene la memoria de exploración. `links` permite enlazar documentación PDF. Si actualizás los planos o la lámina en el repositorio, actualizá también las copias publicables de `site/assets/`.
+- `site/pitch-scenes.js` contiene los títulos, las frases, los medios y la duración de las nueve escenas. Los medios se resuelven desde `site/assets/v3/`. Los planos y la axonométrica se muestran completos.
+- `site/scenes.js` contiene la memoria, las galerías y los enlaces de exploración. Cada visual se escribe como `['archivo.webp', 'Epígrafe descriptivo']`. Para completar un recurso pendiente, reemplazá el `null` por su archivo.
+- Copiá cada recurso web dentro de `site/assets/` y mantenelo por debajo de 25 MB. Usá MP4 H.264 a 1080p para videos de presentación. El video de evento está identificado como referencia del diseño anterior.
+- Si actualizás los planos o la lámina en el repositorio, actualizá también las copias publicables de `site/assets/`.
 
 ## Publicar desde main
 

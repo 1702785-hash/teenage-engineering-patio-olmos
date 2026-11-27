@@ -1,0 +1,60 @@
+﻿export const pitchScenes = [
+  {
+    title: 'teenage engineering.',
+    line: 'arquitectura que suena.',
+    images: [['02_ingreso_general.png', 'Interior del local desde el ingreso']],
+    seconds: 25,
+  },
+  {
+    title: 'Hacer visible el sonido',
+    line: 'Ritmo, repetición e interacción construyen un instrumento habitable.',
+    images: [['03_vista_inversa.png', 'Secuencia espacial desde el fondo hacia el ingreso']],
+    seconds: 30,
+  },
+  {
+    title: 'Fachada e ingreso',
+    line: 'El acceso abierto invita a entrar y la luz de los escalones marca la profundidad.',
+    images: [['01_fachada_exterior.png', 'Fachada desde el shopping'], ['02_ingreso_general.png', 'Vista desde el ingreso']],
+    seconds: 30,
+  },
+  {
+    title: 'Nichos en onda',
+    line: 'La exhibición sigue el ritmo de una onda y el panel de franjas lo hace visible.',
+    images: [['08_lateral_nichos.png', 'Ritmo de los nichos de exhibición'], ['09_panel_de_ondas.png', 'Panel de franjas naranjas']],
+    seconds: 30,
+  },
+  {
+    title: 'Consola de DJ y caja',
+    line: 'Un frente naranja continuo reúne la demostración, la música y la atención.',
+    images: [['04_consola_dj.png', 'Consola de frente naranja liso']],
+    seconds: 30,
+  },
+  {
+    title: 'Deep testing',
+    line: 'Dos cabinas acústicas en fila permiten probar los instrumentos con una escucha concentrada.',
+    images: [['05_cabinas_deep_testing.png', 'Cabinas acústicas en fila detrás de la consola']],
+    seconds: 30,
+  },
+  {
+    title: 'Detrás del revestimiento',
+    line: 'Una puerta al ras conecta con el depósito y el baño del personal.',
+    images: [['10_puerta_escondida.png', 'Puerta oculta al ras'], ['11_deposito.png', 'Depósito del personal'], ['vista_planta_sector_tecnico.png', 'Planta del sector técnico con depósito y baño']],
+    layout: 'technical',
+    seconds: 25,
+  },
+  {
+    title: 'Planos y axonométrica',
+    line: 'La planta y los cortes muestran cómo los niveles ordenan el recorrido.',
+    images: [['../01_planta.png', 'Planta arquitectónica acotada'], ['../02_corte_longitudinal.png', 'Corte longitudinal acotado'], ['../03_corte_transversal.png', 'Corte transversal acotado'], ['axonometrica-completa.png', 'Axonométrica general de la versión 3']],
+    layout: 'drawings',
+    seconds: 35,
+  },
+  {
+    title: 'Un espacio que funciona como un instrumento',
+    line: 'Descubrir, explorar y crear.',
+    images: [['02_ingreso_general.png', 'Interior del proyecto vigente']],
+    video: 'evento-referencia.mp4',
+    credit: 'Video de ambiente · Diseño anterior',
+    seconds: 25,
+  },
+];

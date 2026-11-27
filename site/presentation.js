@@ -1,19 +1,10 @@
-﻿import { scenes } from './scenes.js';
+import { scenes } from './scenes.js';
 
 const project = document.querySelector('#project');
-const mode = document.querySelector('#mode');
-const transport = document.querySelector('#transport');
-const prev = document.querySelector('#prev');
-const next = document.querySelector('#next');
-const progress = document.querySelector('#progress');
-const meter = document.querySelector('#meter');
-const fullscreen = document.querySelector('#fullscreen');
 const viewer = document.querySelector('#viewer');
 const viewerImage = document.querySelector('#viewer-image');
 const viewerTitle = document.querySelector('#viewer-title');
 const qrLink = document.querySelector('#qr-link');
-const presenting = new URLSearchParams(location.search).get('modo') === 'presentacion';
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const assets = 'assets/';
 const sceneNumber = index => String(index + 1).padStart(2, '0');
 
@@ -116,32 +107,26 @@ function renderScene(scene, index) {
   }
   section.append(frame);
 
-  if (!presenting) {
-    const details = element('div', 'details');
-    details.append(element('p', 'copy', scene.copy));
-    if (scene.links) {
-      const links = element('div', 'documents');
-      scene.links.forEach(([file, title]) => {
-        const link = element('a', '', title + ' ↗');
-        link.href = assets + file;
-        links.append(link);
-      });
-      details.append(links);
-    }
-    if (scene.extra) {
-      const gallery = element('div', 'gallery');
-      scene.extra.forEach(item => gallery.append(figure(item, false)));
-      details.append(gallery);
-    }
-    section.append(details);
+  const details = element('div', 'details');
+  details.append(element('p', 'copy', scene.copy));
+  if (scene.links) {
+    const links = element('div', 'documents');
+    scene.links.forEach(([file, title]) => {
+      const link = element('a', '', title + ' ↗');
+      link.href = assets + file;
+      links.append(link);
+    });
+    details.append(links);
   }
+  if (scene.extra) {
+    const gallery = element('div', 'gallery');
+    scene.extra.forEach(item => gallery.append(figure(item, false)));
+    details.append(gallery);
+  }
+  section.append(details);
   return section;
 }
 
-document.body.classList.toggle('presenting', presenting);
-mode.textContent = presenting ? 'Exploración ↗' : 'Presentación ↗';
-const destination = presenting ? 'exploracion' : 'presentacion';
-mode.href = '?modo=' + destination;
 const sections = scenes.map(renderScene);
 const catalog = element('nav', 'catalog');
 catalog.setAttribute('aria-label', 'Índice del proyecto');
@@ -151,69 +136,18 @@ scenes.forEach(({ id, label }) => {
   catalog.append(link);
 });
 project.append(...sections);
-if (!presenting) sections[0].querySelector('.frame').after(catalog);
+sections[0].querySelector('.frame').after(catalog);
 
 if (location.hash) {
   const target = sections.find(section => '#' + section.id === location.hash) || sections.find(section => section.id === ({ '#proyecto': 'galeria' })[location.hash]);
   target?.scrollIntoView({ behavior: 'instant' });
 }
 
-let active = 0;
-function setActive(index) {
-  active = index;
-  sections.forEach((section, position) => {
-    section.classList.toggle('active', position === active);
-    section.querySelectorAll('video').forEach(video => {
-      if (position !== active && presenting) video.pause();
-    });
-  });
-  mode.href = '?modo=' + destination + '#' + sections[active].id;
-  progress.textContent = sceneNumber(active) + ' / ' + sceneNumber(sections.length - 1);
-  prev.disabled = active === 0;
-  next.disabled = active === sections.length - 1;
-  meter.style.setProperty('--progress', (active + 1) / sections.length * 100 + '%');
-}
-
 const observer = new IntersectionObserver(entries => {
-  const focused = entries.find(entry => entry.isIntersecting);
-  if (focused) setActive(sections.indexOf(focused.target));
+  entries.forEach(entry => entry.target.classList.toggle('active', entry.isIntersecting));
 }, { rootMargin: '-49% 0px -49% 0px' });
 sections.forEach(section => observer.observe(section));
-setActive(0);
-
-function goTo(index) {
-  sections[index]?.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth' });
-}
 
 viewer.addEventListener('click', event => {
   if (event.target === viewer) viewer.close();
 });
-
-if (presenting) {
-  transport.hidden = false;
-  prev.addEventListener('click', () => goTo(active - 1));
-  next.addEventListener('click', () => goTo(active + 1));
-  fullscreen.hidden = !document.fullscreenEnabled;
-  fullscreen.addEventListener('click', async () => {
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else await document.documentElement.requestFullscreen();
-    } catch {
-      fullscreen.title = 'Pantalla completa no disponible';
-    }
-  });
-  document.addEventListener('fullscreenchange', () => {
-    fullscreen.setAttribute('aria-label', document.fullscreenElement ? 'Salir de pantalla completa' : 'Activar pantalla completa');
-  });
-  document.addEventListener('keydown', event => {
-    if (viewer.open || event.altKey || event.ctrlKey || event.metaKey || event.target.closest('video, input, textarea, select')) return;
-    let index;
-    if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(event.key)) index = active + 1;
-    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) index = active - 1;
-    if (event.key === 'Home') index = 0;
-    if (event.key === 'End') index = sections.length - 1;
-    if (index === undefined) return;
-    event.preventDefault();
-    goTo(index);
-  });
-}
