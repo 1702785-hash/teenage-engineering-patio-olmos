@@ -143,3 +143,20 @@ body, figure, h1, h2, p { margin: 0; }
 .reveal.shown .visual { opacity: 1; transform: none; }
 .reveal.shown .caption { opacity: 1; translate: 0 0; }
 @media print { .reveal :is(.visual, .caption) { opacity: 1; transform: none; } }
+
+/* Cada desplazamiento encaja en la imagen siguiente */
+html { scroll-snap-type: y mandatory; }
+.panel { scroll-snap-align: start; scroll-snap-stop: always; }
+
+/* Planos reunidos y en segundo plano */
+.plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 3vh, 32px);
+  padding: clamp(40px, 11vh, 110px) clamp(24px, 12vw, 220px);
+}
+.plans a { min-height: 0; min-width: 0; }
+.plans a:first-child { grid-column: 1 / -1; }
+.plans img { display: block; width: 100%; height: 100%; object-fit: contain; filter: url(#plan-linework); mix-blend-mode: screen; opacity: .7; }
+.plans a:is(:hover, :focus-visible) img { opacity: 1; }

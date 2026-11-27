@@ -73,14 +73,16 @@
   let animando = !reducido;
   auto.setAttribute('aria-pressed', animando);
 
-  // recorrido: [segundos, vista, capas ocultas]
+  // recorrido continuo: [segundos, vista inicial, capas ocultas, giro por segundo]
+  const PI = Math.PI;
   const PASOS = [
-    [5, { giro: .75, alto: .6 }, ['techo']],
-    [5, { giro: 1.35, alto: .72 }, ['techo', 'frente']],
-    [6, { giro: 2.1, alto: .8 }, ['techo', 'derecho']],
-    [6, { giro: 1.0, alto: .8 }, ['techo', 'izquierdo', 'frente']],
-    [7, { giro: Math.PI / 2, alto: 1.569 }, ['techo']],
-    [6, { giro: .35, alto: .55 }, ['techo', 'izquierdo', 'derecho', 'frente']],
+    [6, { giro: PI / 2, alto: 1.569 }, ['techo'], 0],                  // planta
+    [10, { giro: .55, alto: .62 }, ['techo', 'derecho'], .18],         // axonometrica girando
+    [6, { giro: PI / 2, alto: 0 }, ['techo', 'derecho'], 0],           // vista lateral
+    [10, { giro: -2.5, alto: .62 }, ['techo', 'izquierdo'], .18],      // axonometrica opuesta
+    [6, { giro: -PI / 2, alto: 0 }, ['techo', 'izquierdo'], 0],        // vista del otro muro
+    [6, { giro: 0, alto: 0 }, ['techo', 'frente'], 0, .74],            // vista desde el ingreso
+    [14, { giro: .75, alto: .78 }, ['techo'], PI * 2 / 14],            // axonometrica, vuelta completa
   ];
   const total = PASOS.reduce((s, p) => s + p[0], 0);
   function capas(ocultas) {
@@ -90,10 +92,17 @@
     }
   }
   capas(['techo']);
+  if (animando) Object.assign(cam, PASOS[0][1]);
   for (const g of grupos) g.alfa = g.visible ? 1 : 0;
 
-  function parar() { animando = false; destino = null; auto.setAttribute('aria-pressed', false); }
-  auto.onclick = () => { animando = !animando; destino = null; reloj = 0; auto.setAttribute('aria-pressed', animando); };
+  // al tocar el modelo se detiene; vuelve solo tras 12 s sin uso (salvo que se apague con el boton)
+  let espera = 0;
+  function parar() {
+    animando = false; destino = null; auto.setAttribute('aria-pressed', false);
+    clearTimeout(espera);
+    if (!reducido) espera = setTimeout(() => { animando = true; reloj = 0; auto.setAttribute('aria-pressed', true); }, 12000);
+  }
+  auto.onclick = () => { clearTimeout(espera); animando = !animando; destino = null; reloj = 0; auto.setAttribute('aria-pressed', animando); };
   document.querySelectorAll('[data-vista]').forEach(b => b.onclick = () => { parar(); destino = { ...VISTAS[b.dataset.vista] }; });
   document.querySelectorAll('[data-capa]').forEach(b => b.onclick = () => {
     parar();
@@ -117,11 +126,14 @@
     }
     punteros.set(e.pointerId, [e.clientX, e.clientY]);
   });
+  let ultimaRueda = -1000;
   canvas.addEventListener('wheel', e => {
     // dentro de la web la rueda sigue desplazando la pagina hasta que se hace clic en el modelo
     if (dentroDeLanding && !document.body.classList.contains('activo') && !e.ctrlKey) {
       e.preventDefault();
-      window.parent.scrollBy({ top: e.deltaY * (e.deltaMode === 1 ? 40 : 1), behavior: 'instant' });
+      // una pantalla por gesto: los paneles de la web encajan de a uno
+      if (e.timeStamp - ultimaRueda > 250 && e.deltaY) window.parent.scrollBy({ top: Math.sign(e.deltaY) * window.parent.innerHeight, behavior: 'smooth' });
+      ultimaRueda = e.timeStamp;
       return;
     }
     e.preventDefault(); parar(); acercar(Math.exp(-e.deltaY * .0012));
@@ -208,7 +220,7 @@
       reloj = (reloj + dt) % total;
       let t = reloj, paso = PASOS[0];
       for (const p of PASOS) { paso = p; if (t < p[0]) break; t -= p[0]; }
-      destino = { giro: paso[1].giro + (t - paso[0] / 2) * .035, alto: paso[1].alto, zoom: 1 };
+      destino = { giro: paso[1].giro + t * paso[3], alto: paso[1].alto, zoom: paso[4] || 1 };
       capas(paso[2]);
     }
     if (destino) {

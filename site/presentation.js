@@ -89,7 +89,7 @@ for (const [index, scene] of scenes.entries()) {
   const section = create('section');
   section.id = scene.id;
   const media = [...scene.media, ...(scene.extra || [])];
-  media.forEach((item, position) => {
+  (scene.model ? [] : media).forEach((item, position) => {
     const title = item[3] ?? (position === 0 ? scene.title : undefined);
     const intro = index === 0 && position === 0 ? scene.subtitle : '';
     section.append(renderMedia(item, title, intro));
@@ -108,6 +108,22 @@ for (const [index, scene] of scenes.entries()) {
     toolbar.append(sheet);
     panel.append(toolbar, model);
     section.append(panel);
+
+    // planos: material de consulta, juntos en una sola pantalla
+    const plans = create('div', 'panel plans');
+    for (const [file, description] of media) {
+      const link = create('a');
+      link.href = assets + file;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      const image = create('img');
+      image.src = assets + file;
+      image.alt = description;
+      image.decoding = 'async';
+      link.append(image);
+      plans.append(link);
+    }
+    section.append(plans);
   }
   project.append(section);
 }
@@ -142,3 +158,32 @@ if (!reducedMotion.matches) {
     reveal.observe(panel);
   }
 }
+
+// una pantalla por gesto de rueda, tecla o presentador inalambrico (en tactil actua el encaje de CSS)
+let target = 0, movedAt = -1000, wheelAt = -1000;
+function go(step) {
+  const panels = [...project.querySelectorAll('.panel')];
+  const current = panels.reduce((best, panel, i) =>
+    Math.abs(panel.getBoundingClientRect().top) < Math.abs(panels[best].getBoundingClientRect().top) ? i : best, 0);
+  // si todavia esta en movimiento, se cuenta desde el destino anterior
+  const from = performance.now() - movedAt < 700 ? target : current;
+  target = Math.min(panels.length - 1, Math.max(0, from + step));
+  movedAt = performance.now();
+  panels[target].scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+}
+window.addEventListener('wheel', event => {
+  if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+  event.preventDefault();
+  // los paneles tactiles envian muchos eventos seguidos: cuentan como un solo gesto
+  if (event.timeStamp - wheelAt > 220) go(Math.sign(event.deltaY));
+  wheelAt = event.timeStamp;
+}, { passive: false });
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const space = event.key === ' ' && !event.target.closest('button, a');
+  const step = (event.key === 'PageDown' || event.key === 'ArrowDown' || (space && !event.shiftKey)) ? 1
+    : (event.key === 'PageUp' || event.key === 'ArrowUp' || (space && event.shiftKey)) ? -1 : 0;
+  if (!step) return;
+  event.preventDefault();
+  if (!event.repeat) go(step);
+});
